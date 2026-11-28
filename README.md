@@ -269,7 +269,19 @@ push / PR → pytest + Node + 正负离线回放
 
 自动测试由 `.github/workflows/ci.yml` 编排；真实模型评测和部署分别由 `live.yml`、`deploy.yml` 手动触发。真实模型调用使用 evaluation secrets，部署通过受信 Windows Runner 调用 `scripts/deploy.py`，不会在每次提交时自动更新当前电脑。
 
-本地验收包含 120 项后端、12 项前端测试，以及独立 Docker 项目的实际启动失败回滚。GitHub 远端 Runner、Actions 实跑及 GHCR 发布／拉取按安排后续配置，尚未完成远端运行验收。[配置与部署限制](docs/cicd.md)
+本地验收包含 120 项后端、12 项前端测试，以及独立 Docker 项目的实际启动失败回滚。
+
+2026-11-28 已完成首轮远端验证：提交 `dd5fa5676e2c6e6e166a8dc86ad22cbcc06478cc` 推送到默认分支 `dev` 后，GitHub Actions 的自动测试和镜像发布均成功。[查看本次流水线](https://github.com/Aierbx/inspection-agent/actions/runs/46102793196)
+
+发布的镜像已成功拉取到本机，版本标签与提交一致。无网络临时容器验证了两套模型权重均已打包，工作台 `/` 和配置接口 `/workbench/config` 均返回 200；该检查未调用真实模型 API，也未替换现有服务。
+
+```powershell
+docker pull ghcr.io/aierbx/inspection-agent:dd5fa5676e2c6e6e166a8dc86ad22cbcc06478cc
+```
+
+镜像摘要：`sha256:bee8939cde36a6b063504e1141af1df2dc5c56f135044834fd84096254500293`。提交 SHA 标识源代码版本，摘要标识本次发布的具体镜像内容。
+
+部署脚本已通过本地回滚演练，但用于本机部署的 self-hosted Windows Runner、production 环境变量及手动真实评测的 evaluation 环境仍需配置。因此，当前已打通“推送 → 自动测试 → 自动发布镜像”，尚未打通“从 GitHub Actions 更新本机服务”。[配置与部署限制](docs/cicd.md)
 
 ## 目录结构
 
