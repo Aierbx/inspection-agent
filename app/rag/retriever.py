@@ -3,7 +3,10 @@ import re
 
 from app.rag.ingest import create_embeddings, get_or_create_collection, load_catalog
 from app.rag.bm25_index import BM25Index
+from app.rag.rerank import rerank_chunks
+from app.rag.tokenize import extract_ids
 from app.config import Settings
+from app.workload import limit_retrieval
 
 settings = Settings()
 
@@ -32,6 +35,7 @@ def rrf_fuse(vector_hits: list[dict], bm25_hits: list[dict], k: int = 60) -> lis
     return [{**hits_by_id[chunk_id], "rrf_score": scores_by_id[chunk_id]} for chunk_id in ranked_ids]
 
 
+@limit_retrieval
 async def search_knowledge_base(
     query: str,
     mode: str,
@@ -40,7 +44,11 @@ async def search_knowledge_base(
     manual_family: str | None = None,
 ):
     top_k = min(top_k, 5)
-    candidate_k = top_k*2 if strategy == "hybrid" else top_k
+    candidate_k = top_k
+    if strategy == "hybrid":
+        candidate_k = top_k * 2
+    elif strategy == "hybrid_rerank":
+        candidate_k = settings.RERANK_CANDIDATE_K
     filters = {}
     if mode == "current":
         filters["citation_eligible"] = True
@@ -70,7 +78,7 @@ async def search_knowledge_base(
     if len(filters) > 1:
         chroma_where = {"$and": [{key: value} for key, value in filters.items()]}
 
-    if strategy in ("vector", "hybrid"):
+    if strategy in ("vector", "hybrid", "hybrid_rerank"):
         query_embeddings = await asyncio.to_thread(
             create_embeddings,
             [query]
@@ -108,7 +116,7 @@ async def search_knowledge_base(
                 "citation_eligible": metadata["citation_eligible"],
             })
 
-    if strategy in ("bm25", "hybrid"):
+    if strategy in ("bm25", "hybrid", "hybrid_rerank"):
         index_path = settings.DATA_DIR / "bm25_index.pkl"
         index = await asyncio.to_thread(BM25Index.load, index_path)
 
@@ -120,8 +128,30 @@ async def search_knowledge_base(
         top_k_chunks = vector_hits
     elif strategy == "bm25":
         top_k_chunks = bm25_hits
-    elif strategy == "hybrid":
-        top_k_chunks = rrf_fuse(vector_hits, bm25_hits)[:top_k]
+    elif strategy in ("hybrid", "hybrid_rerank"):
+        identifiers = extract_ids(query)
+        exact_hits = []
+        if identifiers and top_k > 0:
+            exact_hits = await asyncio.to_thread(
+                index.search, query, top_k=min(2, top_k), where=bm25_where,
+                required_terms=identifiers,
+            )
+        exact_chunk_ids = {hit["chunk_id"] for hit in exact_hits}
+        fused_hits = rrf_fuse(vector_hits, bm25_hits)
+        remaining_hits = [hit for hit in fused_hits if hit["chunk_id"] not in exact_chunk_ids]
+        candidates = exact_hits + remaining_hits
+        if strategy == "hybrid_rerank" and top_k > 0:
+            candidates = await asyncio.to_thread(
+                rerank_chunks, query, candidates[:candidate_k],
+                model_name=settings.RERANK_MODEL_NAME,
+                cache_dir=str(settings.EMBEDDING_MODEL_DIR),
+            )
+            if identifiers:
+                # Preserve the exact-match slots after semantic ranking.
+                exact_hits = [hit for hit in candidates if identifiers & extract_ids(hit["text"])][:2]
+                exact_chunk_ids = {hit["chunk_id"] for hit in exact_hits}
+                candidates = exact_hits + [hit for hit in candidates if hit["chunk_id"] not in exact_chunk_ids]
+        top_k_chunks = candidates[:top_k]
     else:
         raise ValueError(f"不支持的检索策略：{strategy}")
 

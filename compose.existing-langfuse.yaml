@@ -1,0 +1,10 @@
+services:
+  app:
+    networks:
+      - default
+      - observability
+
+networks:
+  observability:
+    external: true
+    name: ${INSPECTION_LANGFUSE_NETWORK:-langfuse_default}

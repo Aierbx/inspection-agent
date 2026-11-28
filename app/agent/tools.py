@@ -1,12 +1,15 @@
-from pydantic import ValidationError
+from contextvars import ContextVar
+
+from pydantic import BaseModel, Field, ValidationError
 import requests
 
 from app.schemas import Defect_Standard_Data, Sync_Knowledge_Base_Data, Search_Knowledge_Base_Data
 from app.rag.ingest import sync_knowledge_base
-from app.rag.retriever import search_knowledge_base
+from app.rag.retriever import search_knowledge_base, settings
 
 
 TOOL_REGISTRY = {}
+bound_report_editor = ContextVar("bound_report_editor", default=None)
 
 def register_tool(schema, args_model):
     def decorator(func):
@@ -105,19 +108,39 @@ async def sync_knowledge_base_tool(scope: str, mode: str):
     Search_Knowledge_Base_Data
 )
 async def search_knowledge_base_tool(
-    query: str, mode: str, top_k: int = 5, strategy: str = "hybrid"
+    query: str, mode: str, top_k: int = 5, strategy: str | None = None
 ):
+    selected_strategy = settings.RETRIEVE_STRATEGY if strategy is None else strategy
+    return await search_knowledge_base(query, mode, top_k, strategy=selected_strategy)
 
-    res = await search_knowledge_base(query, mode, top_k, strategy=strategy)
 
-    return res
+class ReportEditArguments(BaseModel):
+    instruction: str = Field(min_length=1, max_length=4000)
+
+
+@register_tool({"type": "function", "function": {
+    "name": "update_report",
+    "description": "仅当用户明确要求直接修改当前报告正文时调用。询问、评审、讨论修改建议、假设或否定修改均不调用。将用户明确要求的改动传为 instruction。",
+    "parameters": ReportEditArguments.model_json_schema(),
+}}, ReportEditArguments)
+async def update_report(instruction: str):
+    editor = bound_report_editor.get()
+    if editor is None:
+        return {"success": False, "error": "no_editable_report"}
+    # The nested report-writing loop can retrieve evidence, but cannot invoke this tool recursively.
+    token = bound_report_editor.set(None)
+    try:
+        return await editor(instruction)
+    finally:
+        bound_report_editor.reset(token)
 
 
 def get_tool_schema():
     """
     获得注册好的所以工具schemas
     """
-    return [tool["schema"] for tool in TOOL_REGISTRY.values()]
+    return [tool["schema"] for name, tool in TOOL_REGISTRY.items()
+            if name != "update_report" or bound_report_editor.get() is not None]
 
 
 async def dispatch_tool(function_name, args):

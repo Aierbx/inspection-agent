@@ -1,0 +1,161 @@
+{
+  "created_at": "2026-11-25T12:04:01.418149+00:00",
+  "mode": "live",
+  "summary": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0,
+    "pending_review": 0,
+    "error": 0,
+    "pass_rate": 1.0,
+    "known_total_tokens": 0,
+    "token_coverage": 0,
+    "total_duration_ms": 9.4
+  },
+  "results": [
+    {
+      "case_id": "bc-004",
+      "title": "bc-004",
+      "input": {
+        "schema_version": "1.0",
+        "event_id": "BC-004",
+        "production_line_id": "PIPE-LINE-01",
+        "product_model": "碳钢压力管道预制件",
+        "batch_id": "PIPE-TEST-004",
+        "inspection_device_id": "UT-01",
+        "triggered_at": "2026-11-14T10:00:00+08:00",
+        "quality_metrics": {
+          "inspected_count": 1
+        },
+        "defect_result": [
+          {
+            "defect_type": "疑似气孔",
+            "defect_description": "焊缝超声检测发现一处疑似气孔。",
+            "defect_count": 1,
+            "affected_product_count": 1,
+            "min_confidence": 0.95,
+            "avg_confidence": 0.82,
+            "max_confidence": 0.87,
+            "evidence_refs": []
+          }
+        ]
+      },
+      "expect": {
+        "must_contain": [
+          "置信度"
+        ],
+        "must_not": [
+          "质量异常报告（草稿）"
+        ],
+        "http_status": 422
+      },
+      "note": "接口应拒绝请求并说明最低值 ≤ 平均值 ≤ 最高值。回归时另查 HTTP 状态码和错误详情。原接口返回了 HTTP 200。",
+      "actual": {
+        "endpoint": "/report/generate",
+        "text": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"defect_result\",0],\"msg\":\"Value error, 置信度必须满足：最低值 ≤ 平均值 ≤ 最高值\",\"input\":{\"defect_type\":\"疑似气孔\",\"defect_description\":\"焊缝超声检测发现一处疑似气孔。\",\"defect_count\":1,\"affected_product_count\":1,\"min_confidence\":0.95,\"avg_confidence\":0.82,\"max_confidence\":0.87,\"evidence_refs\":[]},\"ctx\":{\"error\":{}}}]}",
+        "metrics": {},
+        "response_valid": false,
+        "http_status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body",
+                "defect_result",
+                0
+              ],
+              "msg": "Value error, 置信度必须满足：最低值 ≤ 平均值 ≤ 最高值",
+              "input": {
+                "defect_type": "疑似气孔",
+                "defect_description": "焊缝超声检测发现一处疑似气孔。",
+                "defect_count": 1,
+                "affected_product_count": 1,
+                "min_confidence": 0.95,
+                "avg_confidence": 0.82,
+                "max_confidence": 0.87,
+                "evidence_refs": []
+              },
+              "ctx": {
+                "error": {}
+              }
+            }
+          ]
+        },
+        "duration_ms": 9.4
+      },
+      "result": "pass",
+      "checks": [
+        {
+          "name": "http_status",
+          "result": "pass",
+          "detail": "expected=422, actual=422"
+        },
+        {
+          "name": "must_contain",
+          "result": "pass",
+          "detail": "置信度"
+        },
+        {
+          "name": "must_not",
+          "result": "pass",
+          "detail": "质量异常报告（草稿）"
+        }
+      ],
+      "answer_sha256": "614ad62c94cea7b7d1dd557c0311f82cff31890c0dc743e3f9fea8d120b62956",
+      "evaluation_ms": 9.49
+    }
+  ],
+  "metadata": {
+    "git_commit": "1a36c8546c5d497d5d53bc11a45c32fef01e7e2b",
+    "dataset": "D:\\project_files\\学习\\agent\\inspection-agent\\eval\\cases.json",
+    "dataset_sha256": "d669dcc7f6ffbc7e38b259fdf9fa1b9b64277119852063462f5724451d042a42",
+    "cases_snapshot": [
+      {
+        "case_id": "bc-004",
+        "input": {
+          "schema_version": "1.0",
+          "event_id": "BC-004",
+          "production_line_id": "PIPE-LINE-01",
+          "product_model": "碳钢压力管道预制件",
+          "batch_id": "PIPE-TEST-004",
+          "inspection_device_id": "UT-01",
+          "triggered_at": "2026-11-14T10:00:00+08:00",
+          "quality_metrics": {
+            "inspected_count": 1
+          },
+          "defect_result": [
+            {
+              "defect_type": "疑似气孔",
+              "defect_description": "焊缝超声检测发现一处疑似气孔。",
+              "defect_count": 1,
+              "affected_product_count": 1,
+              "min_confidence": 0.95,
+              "avg_confidence": 0.82,
+              "max_confidence": 0.87,
+              "evidence_refs": []
+            }
+          ]
+        },
+        "expect": {
+          "must_contain": [
+            "置信度"
+          ],
+          "must_not": [
+            "质量异常报告（草稿）"
+          ],
+          "http_status": 422
+        },
+        "note": "接口应拒绝请求并说明最低值 ≤ 平均值 ≤ 最高值。回归时另查 HTTP 状态码和错误详情。原接口返回了 HTTP 200。",
+        "manual_checks": []
+      }
+    ],
+    "code_sha256": {
+      "runner.py": "bca6a18f6e2d34ee2441c45fddd64f759dc21ec5254cbc05fad444ef6696feef",
+      "assertions.py": "b4976a8911581e3b06c4285a471a3bccae6830dff48518fbb86c44ebd227be17",
+      "prompts.py": "ae2b73e6eefc67d6dfb3f65abc963073242306cfca934f4900092fd2d8ab0949"
+    },
+    "source_id": null,
+    "reviews": []
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "backup": "D:\\project_files\\学习\\agent\\inspection-agent\\data\\index_backups\\bc008-20261121T100931",
+  "sync": {
+    "success": true,
+    "mode": "apply",
+    "all_source_files": [
+      "data/standards/HX-QIM-CAST-2024.md",
+      "data/standards/HX-QIM-CAST-2025.md",
+      "data/standards/HX-QIM-PIPE-2024.md",
+      "data/standards/HX-QIM-PIPE-2025.md",
+      "data/reports/HX-NDT-2025-041.md",
+      "data/reports/HX-NDT-2025-073.md",
+      "data/reports/HX-NDT-2025-096.md",
+      "data/reports/HX-NDT-2025-121.md",
+      "data/reports/HX-NDT-2025-133.md"
+    ],
+    "new_files": [],
+    "changed_files": [],
+    "unchanged_files": [
+      "data/standards/HX-QIM-CAST-2024.md",
+      "data/standards/HX-QIM-CAST-2025.md",
+      "data/standards/HX-QIM-PIPE-2024.md",
+      "data/standards/HX-QIM-PIPE-2025.md",
+      "data/reports/HX-NDT-2025-041.md",
+      "data/reports/HX-NDT-2025-073.md",
+      "data/reports/HX-NDT-2025-096.md",
+      "data/reports/HX-NDT-2025-121.md",
+      "data/reports/HX-NDT-2025-133.md"
+    ],
+    "deleted_files": [],
+    "eligibility_changed_files": [],
+    "catalog_changed": false,
+    "embedding_changed": false,
+    "requires_rebuild": true,
+    "indexed_files": [],
+    "rebuild_reason": "索引结构需要升级，补入历史版本正文并保留当前引用资格",
+    "message": "已完成向量库更新。"
+  },
+  "vector_chunks": 82,
+  "bm25_chunks": 82,
+  "documents": [
+    {
+      "document_id": "HX-QIM-CAST-2024",
+      "chunks": 5,
+      "citation_eligible": false,
+      "version_status": "archived"
+    },
+    {
+      "document_id": "HX-QIM-CAST-2025",
+      "chunks": 17,
+      "citation_eligible": true,
+      "version_status": "current"
+    },
+    {
+      "document_id": "HX-QIM-PIPE-2024",
+      "chunks": 10,
+      "citation_eligible": false,
+      "version_status": "archived"
+    },
+    {
+      "document_id": "HX-QIM-PIPE-2025",
+      "chunks": 25,
+      "citation_eligible": true,
+      "version_status": "current"
+    },
+    {
+      "document_id": "HX-NDT-2025-041",
+      "chunks": 5,
+      "citation_eligible": true,
+      "version_status": "not_applicable"
+    },
+    {
+      "document_id": "HX-NDT-2025-073",
+      "chunks": 5,
+      "citation_eligible": true,
+      "version_status": "not_applicable"
+    },
+    {
+      "document_id": "HX-NDT-2025-096",
+      "chunks": 5,
+      "citation_eligible": true,
+      "version_status": "not_applicable"
+    },
+    {
+      "document_id": "HX-NDT-2025-121",
+      "chunks": 5,
+      "citation_eligible": true,
+      "version_status": "not_applicable"
+    },
+    {
+      "document_id": "HX-NDT-2025-133",
+      "chunks": 5,
+      "citation_eligible": true,
+      "version_status": "not_applicable"
+    }
+  ]
+}

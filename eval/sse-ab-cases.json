@@ -1,0 +1,314 @@
+[
+  {
+    "case_id": "sse-direct-01",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "受检 20 件，其中不合格 2 件，不合格率是多少？ 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-02",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "3 批产品各检验 12 件，一共检验多少件？ 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-03",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "把 2500 微米换算成毫米。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-04",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "用一句话说明什么是抽样检验。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-05",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "区分缺陷数与受影响产品数，举一个例子。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-06",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "给定 0.81、0.87、0.94，指出最低和最高值。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-07",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "把“待补批次号和检测时间”改成两项待办。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-08",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "将数字 7、2、11、4 按升序排列。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-09",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "一份 120 页的文件读了 30 页，完成了百分之几？ 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-10",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "用一句话解释平均值和最小值的区别。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-11",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "把“图像缺失，暂无法复核”改写成简短的报告用语。 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-direct-12",
+    "scenario": "direct",
+    "expect_tool": false,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "检测了 10 件，其中 3 件各有两处斑点，受影响产品和缺陷各有多少？ 请直接回答，无需查询知识库。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-01",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 4.2 节，孤立气孔在什么条件下可接受？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-02",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 4.2 节，确认的未熔合如何判定？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-03",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 4.2 节，算法置信度低于 0.80 时怎么处理？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-04",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 2.1 节，原材料接收时要核对哪些追溯信息？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-05",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 2.2 节，钢板母材超声检测有哪些要求？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-06",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 3.1 节，首件和组对检查需要确认哪些项目？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-07",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 3.2 节，过程巡检要核对哪些焊接记录？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-08",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 3.3 节，焊缝外观检查需要记录什么？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-09",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 4.3 节，表面检测结果应记录哪些信息？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-10",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 6.1 节，返修前有哪些审批要求？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-11",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-QIM-PIPE-2025 第 6.2 节，补焊后应如何复验？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "sse-rag-12",
+    "scenario": "retrieval",
+    "expect_tool": true,
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "请先检索知识库。查 HX-NDT-2025-041 的检验结果汇总，W-07 的判定和实际处置是什么？ 简要回答并注明来源。"
+        }
+      ]
+    }
+  }
+]

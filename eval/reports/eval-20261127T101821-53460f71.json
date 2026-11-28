@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-11-27T10:18:21.728661+00:00",
+  "mode": "live",
+  "summary": {
+    "total": 1,
+    "pass": 0,
+    "fail": 0,
+    "pending_review": 1,
+    "error": 0,
+    "pass_rate": 0.0,
+    "known_total_tokens": 0,
+    "token_coverage": 0,
+    "total_duration_ms": 1191.82
+  },
+  "results": [
+    {
+      "case_id": "trace-aec57adbe15c4fe1777bc3558c7b5a29",
+      "title": "工作台闭环验证 · 复检问答",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "不用检索。用一句话说明复检是什么。"
+          }
+        ]
+      },
+      "expect": {
+        "must_contain": [
+          "复检"
+        ]
+      },
+      "note": "",
+      "actual": {
+        "endpoint": "/chat",
+        "text": "复检是指初次检测发现异常或不合格后，按规范要求对同一批次（或同一部位）重新取样、再次检测，用以验证初次结果、排除误判并支撑后续判定的质量活动。",
+        "metrics": {},
+        "response_valid": true,
+        "http_status": 200,
+        "body": {
+          "reply": "复检是指初次检测发现异常或不合格后，按规范要求对同一批次（或同一部位）重新取样、再次检测，用以验证初次结果、排除误判并支撑后续判定的质量活动。",
+          "steps": 1,
+          "session_id": "a74b975e-e117-4130-9309-4bba04002448",
+          "trace_id": "5aa9f8fed544ae4e2444f6e6d917a528",
+          "report_updated": null
+        },
+        "trace_id": "5aa9f8fed544ae4e2444f6e6d917a528",
+        "session_id": "a74b975e-e117-4130-9309-4bba04002448",
+        "steps": 1,
+        "duration_ms": 1191.82,
+        "retrieved_sources": []
+      },
+      "result": "pending_review",
+      "checks": [
+        {
+          "name": "http_status",
+          "result": "pass",
+          "detail": "expected=200, actual=200"
+        },
+        {
+          "name": "response_valid",
+          "result": "pass",
+          "detail": "Endpoint response schema"
+        },
+        {
+          "name": "must_contain",
+          "result": "pass",
+          "detail": "复检"
+        },
+        {
+          "name": "semantic_review",
+          "criterion_index": 0,
+          "result": "pending_review",
+          "detail": "回答应围绕复检概念，不应添加未提供的检测结论。",
+          "reason": null
+        }
+      ],
+      "answer_sha256": "dac66a39bd68aebb39f927424b8e12a000b432c4b67b4c7931f2f84c228f946b",
+      "evaluation_ms": 1196.77
+    }
+  ],
+  "metadata": {
+    "dataset": "trace-regression",
+    "cases_snapshot": [
+      {
+        "case_id": "trace-aec57adbe15c4fe1777bc3558c7b5a29",
+        "case_type": "chat",
+        "title": "工作台闭环验证 · 复检问答",
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "不用检索。用一句话说明复检是什么。"
+            }
+          ]
+        },
+        "expect": {
+          "must_contain": [
+            "复检"
+          ]
+        },
+        "manual_checks": [
+          "回答应围绕复检概念，不应添加未提供的检测结论。"
+        ],
+        "reference_answer": "",
+        "source_trace_id": "aec57adbe15c4fe1777bc3558c7b5a29"
+      }
+    ],
+    "source_id": null,
+    "reviews": []
+  }
+}

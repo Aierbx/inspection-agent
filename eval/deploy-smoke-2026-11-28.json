@@ -1,0 +1,9 @@
+{
+  "project": "inspection-deploy-smoke-cf21409f",
+  "registry_pull_exercised": false,
+  "production_modified": false,
+  "healthy_deployment": true,
+  "rollback_message": "Deployment failed; previous image restored and healthy",
+  "rollback_passed": true,
+  "passed": true
+}

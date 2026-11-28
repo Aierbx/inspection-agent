@@ -6,6 +6,7 @@ import chromadb
 import re
 import asyncio
 from sentence_transformers import SentenceTransformer
+from threading import Lock
 
 from app.config import Settings, BASE_DIR
 from app.rag.bm25_index import BM25Index
@@ -26,10 +27,11 @@ get_or_create_collection()   # 创建或打开 Chroma 持久化 collection
 """
 
 settings = Settings()
-# v4 indexes historical bodies too; citation eligibility only controls current use.
-INDEX_SCHEMA = 4
+# v5 preserves product applicability on every standard chunk for evidence gates.
+INDEX_SCHEMA = 5
 
 embedding_model = None
+_embedding_model_lock = Lock()
 
 def get_embedding_model() -> SentenceTransformer:
     """
@@ -38,11 +40,13 @@ def get_embedding_model() -> SentenceTransformer:
     global embedding_model
 
     if embedding_model is None:
-        embedding_model = SentenceTransformer(
-            model_name_or_path=settings.EMBEDDING_MODEL_NAME,
-            cache_folder=str(settings.EMBEDDING_MODEL_DIR),
-            device="cpu",
-        )
+        with _embedding_model_lock:
+            if embedding_model is None:
+                embedding_model = SentenceTransformer(
+                    model_name_or_path=settings.EMBEDDING_MODEL_NAME,
+                    cache_folder=str(settings.EMBEDDING_MODEL_DIR),
+                    device="cpu",
+                )
 
     return embedding_model
 
@@ -137,7 +141,7 @@ def load_manifest():
     """
     manifest_path = settings.INDEX_MANIFEST_DIR
 
-    if not manifest_path.exists():
+    if not (manifest_path / "manifest.json").is_file():
         return create_empty_manifest()
 
     try:
@@ -203,7 +207,7 @@ def reset_collection():
 
     try:
         client.delete_collection("inspection-knowledge")
-    except ValueError:
+    except chromadb.errors.NotFoundError:
         pass
 
     return client.get_or_create_collection(
@@ -253,6 +257,14 @@ def parse_document(file_path: str) -> dict:
 
     # 2. 读取 Markdown 文件内容
     content = path.read_text(encoding="utf-8")
+    # Applicability is a controlled slug in source frontmatter, never inferred
+    # from free prose or a document identifier. Missing values stay absent.
+    frontmatter = re.match(r'\A---\s*\n(.*?)\n---(?:\s*\n|$)', content, flags=re.DOTALL)
+    applicable_product = None
+    if frontmatter:
+        product_match = re.search(r'^applicable_product:\s*[\'\"]?([a-z][a-z0-9-]*)[\'\"]?\s*$', frontmatter[1], flags=re.MULTILINE)
+        if product_match:
+            applicable_product = product_match[1]
 
     # 3. 获取文件相对路径
     source_path = file_path.relative_to(BASE_DIR).as_posix()
@@ -287,6 +299,7 @@ def parse_document(file_path: str) -> dict:
         "cited_ids": cited_ids,
         "content_hash": content_hash,
         "content": content,
+        "applicable_product": applicable_product,
     }
 
     return parsed_document
@@ -610,6 +623,8 @@ async def apply_change_plan(
         version_status = get_version_status(document, catalog)
         manual_family = get_manual_family(document, catalog)
         family_metadata = {"manual_family": manual_family} if manual_family else {}
+        if document.get("applicable_product"):
+            family_metadata["applicable_product"] = document["applicable_product"]
 
         manifest["documents"][source_path] = {
             "document_id": document["document_id"],
@@ -666,7 +681,9 @@ async def apply_change_plan(
 
 async def sync_knowledge_base(
         scope: str = "all",
-        mode: str = "dry_run"
+        mode: str = "dry_run",
+        *,
+        force_rebuild: bool = False,
 ):
     # 获得知识库文件路径
     scope_files = await collect_source_files(scope)
@@ -676,8 +693,11 @@ async def sync_knowledge_base(
 
     change_plan = await build_change_plan(scope_files, manifest, catalog)
 
-    if manifest.get("schema") != INDEX_SCHEMA:
-        rebuild_reason = "索引结构需要升级，补入历史版本正文并保留当前引用资格"
+    if force_rebuild:
+        change_plan["requires_rebuild"] = True
+        rebuild_reason = "持久化向量库缺失，需要重新入库"
+    elif manifest.get("schema") != INDEX_SCHEMA:
+        rebuild_reason = "索引结构需要升级，补入产品适用范围元数据并保留历史正文及当前引用资格"
     elif change_plan["embedding_changed"]:
         rebuild_reason = "embedding 模型配置已变化"
     else:

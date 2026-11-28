@@ -1,0 +1,24 @@
+[
+  {
+    "case_id": "bc-008",
+    "answer_sha256": "7da2ad0c07206490e9baf316b805c9899f8caa441d7f43b794dc8e700f0dd4f8",
+    "criterion_index": 0,
+    "result": "pass",
+    "reason": "已召回HX-QIM-PIPE-2024:chunk:6正文；答案准确给出单个气孔等效直径不大于3.0 mm、无聚集特征，并补充无法可靠区分的聚集性指示需复核，与原文件第4章一致。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T10:14:37.935655+00:00",
+    "source_report": "eval/reports/eval-20261121T101329-c57b53fe.json"
+  },
+  {
+    "case_id": "bc-008",
+    "answer_sha256": "7da2ad0c07206490e9baf316b805c9899f8caa441d7f43b794dc8e700f0dd4f8",
+    "criterion_index": 1,
+    "result": "pass",
+    "reason": "答案明确该版已被HX-QIM-PIPE-2025替代，仅作历史追溯及版本对比，不得作为当前判定依据，并指明当前判定应使用2025现行版，与附录A一致。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T10:14:37.935655+00:00",
+    "source_report": "eval/reports/eval-20261121T101329-c57b53fe.json"
+  }
+]

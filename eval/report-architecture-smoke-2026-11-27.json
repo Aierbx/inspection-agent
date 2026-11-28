@@ -1,0 +1,73 @@
+{
+  "note": "真实生成冒烟，非正式成对评测：事件编号分别标记SMOKE-SINGLE和SMOKE-MULTI，完整8题评测留给用户运行。只证明链路及观测可用，不推断方案优劣。",
+  "jobs": [
+    {
+      "id": "7b831e9a-0054-4d9b-8961-bd88b878ae31",
+      "status": "complete",
+      "strategy": "single",
+      "trace_id": "b18687737cd805a42a1ce03edab2faae",
+      "metrics": {
+        "llm_calls": 2,
+        "input_tokens": 6530,
+        "output_tokens": 2844,
+        "total_tokens": 9374,
+        "tool_calls": 2,
+        "duration_ms": 20259.8,
+        "model": "deepseek-flash",
+        "generation_prompts_sha256": "019896189b92af6a4709a63897c7d8370368c9ba261505453bb15d486a031ebb"
+      },
+      "quality": {
+        "passed": true,
+        "defect_omission_rate": 0,
+        "missing_defect_indices": [],
+        "missing_judgment_count": 0,
+        "numeric_tamper_rate": 0,
+        "numeric_check_scope": "structured_numeric_facts",
+        "numeric_mismatches": [],
+        "template_compliance_rate": 1,
+        "unverified_standard_ids": [],
+        "unverified_citation_ids": [],
+        "limitations": "数值检查针对结构化数值声明；自由文本中的语义矛盾仍需审核。缺陷类型覆盖不证明同类型每一处缺陷均描述完整。",
+        "semantic_audit": null
+      }
+    },
+    {
+      "id": "ff76953c-53b4-4d8b-a0be-da33df1b70c0",
+      "status": "complete",
+      "strategy": "multi",
+      "trace_id": "cc840ae4336cd7dac70e1fa17be47174",
+      "metrics": {
+        "llm_calls": 10,
+        "input_tokens": 28711,
+        "output_tokens": 20985,
+        "total_tokens": 49696,
+        "tool_calls": 8,
+        "duration_ms": 100062.81,
+        "model": "deepseek-flash",
+        "generation_prompts_sha256": "019896189b92af6a4709a63897c7d8370368c9ba261505453bb15d486a031ebb"
+      },
+      "quality": {
+        "passed": true,
+        "defect_omission_rate": 0,
+        "missing_defect_indices": [],
+        "missing_judgment_count": 0,
+        "numeric_tamper_rate": 0,
+        "numeric_check_scope": "structured_numeric_facts",
+        "numeric_mismatches": [],
+        "template_compliance_rate": 1,
+        "unverified_standard_ids": [],
+        "unverified_citation_ids": [],
+        "limitations": "数值检查针对结构化数值声明；自由文本中的语义矛盾仍需审核。缺陷类型覆盖不证明同类型每一处缺陷均描述完整。",
+        "semantic_audit": {
+          "passed": true,
+          "issues": [],
+          "reason": "初稿中的结构化数值与原始输入一致：inspected_count=2、defect_count=3、affected_product_count=2、avg/min/max_confidence=0.78/0.76/0.80，均未被篡改。引用均来自真实证据片段，且引用内容与原文一致；判定采用碳钢压力管道预制件适用的 HX-QIM-PIPE-2025 第 4.2 节 2.0 mm 孤立气孔控制限值与人工复核要求，未误用铸钢件 3.0 mm 规则。因输入缺少焊口号、等效直径、聚集特征、缺陷坐标等关键信息，初稿将结论定为“待复核”而非直接合格或不合格，未过度判定，且缺陷未遗漏。报告逻辑连贯，待补信息与证据缺口对应合理。"
+        }
+      }
+    }
+  ],
+  "submission_ms": [
+    69,
+    93
+  ]
+}

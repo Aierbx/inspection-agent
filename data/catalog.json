@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-11-05",
+  "current_manuals": [
+    "HX-QIM-PIPE-2025",
+    "HX-QIM-CAST-2025"
+  ],
+  "manual_families": {
+    "HX-QIM-PIPE": {"current": "HX-QIM-PIPE-2025", "previous": "HX-QIM-PIPE-2024"},
+    "HX-QIM-CAST": {"current": "HX-QIM-CAST-2025", "previous": "HX-QIM-CAST-2024"}
+  }
+}

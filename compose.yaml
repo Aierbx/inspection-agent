@@ -1,0 +1,28 @@
+name: inspection-agent
+
+services:
+  app:
+    image: inspection-agent-app:latest
+    build:
+      context: .
+      additional_contexts:
+        model_source: ${INSPECTION_MODEL_SOURCE:-./docker}
+    env_file: .env
+    environment:
+      LANGFUSE_BASE_URL: ${INSPECTION_LANGFUSE_URL:-http://langfuse-web:3000}
+      LANGFUSE_BROWSER_URL: ${INSPECTION_LANGFUSE_BROWSER_URL:-http://localhost:3000}
+      EVAL_API_BASE_URL: http://127.0.0.1:8000
+      SESSION_DB_PATH: /opt/inspection/data/sessions.db
+      EMBEDDING_MODEL_DIR: /opt/models
+    ports:
+      - "127.0.0.1:${INSPECTION_PORT:-8000}:8000"
+    volumes:
+      - ${INSPECTION_DATA_DIR:-./data}:/opt/inspection/data
+      - ${INSPECTION_EVAL_DIR:-./eval/reports}:/opt/inspection/eval/reports
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/workbench/config', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 60s

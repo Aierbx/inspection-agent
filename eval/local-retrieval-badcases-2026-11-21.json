@@ -1,0 +1,236 @@
+[
+  {
+    "name": "badcase-short-id",
+    "trace_id": "226b54f0c2962eeaf5449114d21cdffd",
+    "params": {
+      "query": "W-21",
+      "mode": "current",
+      "strategy": "hybrid",
+      "manual_family": "HX-QIM-PIPE"
+    },
+    "result": {
+      "success": true,
+      "mode": "current",
+      "top_k_chunks": [
+        {
+          "chunk_id": "HX-NDT-2025-041:chunk:2",
+          "text": "3 不符合项和返修记录\n\nNCR-25-118 对 W-03、W-07、W-12、W-29 开立。W-03、W-07、W-12 按批准的 R-UT-25-017 方案实施机械清除和补焊；返修区及缺陷端部外延 50 mm 均按原 UT 方法复验，未见超标指示。W-29 复核后缺陷分布范围超过可返修评审条件，执行报废处置。\n\n返修区 PT 结果：未见相关显示。焊口 W-03、W-07、W-12 的累计返修次数均为 1 次。",
+          "metadata": {
+            "document_id": "HX-NDT-2025-041",
+            "citation_eligible": true,
+            "chapter_id": "3 不符合项和返修记录",
+            "version_status": "not_applicable",
+            "section_id": "",
+            "manual_family": "HX-QIM-PIPE",
+            "source_path": "data/reports/HX-NDT-2025-041.md"
+          },
+          "distances": 0.9631673097610474,
+          "source_path": "data/reports/HX-NDT-2025-041.md",
+          "chapter_id": "3 不符合项和返修记录",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "HX-NDT-2025-121:chunk:2",
+          "text": "3 工作单状态\n\nCW-3A-205 已开立维修工单 WO-25-441，要求在下次计划停机前完成风险评估；CW-3A-207 已开立复核任务，未经表面检测确认不得关闭。CW-3A-209 列入三个月趋势测量；CW-3A-211 的数据不参与壁厚趋势计算。",
+          "metadata": {
+            "citation_eligible": true,
+            "document_id": "HX-NDT-2025-121",
+            "section_id": "",
+            "version_status": "not_applicable",
+            "chapter_id": "3 工作单状态",
+            "source_path": "data/reports/HX-NDT-2025-121.md",
+            "manual_family": "HX-QIM-PIPE"
+          },
+          "distances": 1.1101253032684326,
+          "source_path": "data/reports/HX-NDT-2025-121.md",
+          "chapter_id": "3 工作单状态",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "HX-NDT-2025-121:chunk:3",
+          "text": "4 结论\n\n本次检查不对管线整体安全状态作最终结论。CW-3A-205 为不符合项；CW-3A-207 为待复核项且需人工复核；CW-3A-209 和 CW-3A-211 保持受控跟踪。维修后应按批准方案完成外观、测厚及必要的补充检测。",
+          "metadata": {
+            "section_id": "",
+            "version_status": "not_applicable",
+            "source_path": "data/reports/HX-NDT-2025-121.md",
+            "chapter_id": "4 结论",
+            "citation_eligible": true,
+            "document_id": "HX-NDT-2025-121",
+            "manual_family": "HX-QIM-PIPE"
+          },
+          "distances": 1.1286877393722534,
+          "source_path": "data/reports/HX-NDT-2025-121.md",
+          "chapter_id": "4 结论",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.03076923076923077
+        },
+        {
+          "chunk_id": "HX-NDT-2025-096:chunk:0",
+          "text": "1 检验对象\n\n| 项目 | 内容 |\n|---|---|\n| 材料 | Q345R 钢板，规格 20 mm × 2 000 mm × 8 000 mm |\n| 炉批 | HZ-PL-250902-11 |\n| 数量 | 18 张 |\n| 检测范围 | 母材 UT 100%，重点复核封头下料区 |\n| 适用手册 | HX-QIM-PIPE-2025 |",
+          "metadata": {
+            "citation_eligible": true,
+            "document_id": "HX-NDT-2025-096",
+            "chapter_id": "1 检验对象",
+            "manual_family": "HX-QIM-PIPE",
+            "section_id": "",
+            "version_status": "not_applicable",
+            "source_path": "data/reports/HX-NDT-2025-096.md"
+          },
+          "distances": 1.1156607866287231,
+          "source_path": "data/reports/HX-NDT-2025-096.md",
+          "chapter_id": "1 检验对象",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.03057889822595705
+        },
+        {
+          "chunk_id": "HX-NDT-2025-041:chunk:3",
+          "text": "4 批次结论\n\n本批 12 个管段中，11 个完成检验和处置后可转入下道工序；含 W-29 的 1 个管段不得入库。建议对同一焊工当日完成的 6 道焊口增加过程抽查，并复核保护气流量记录。",
+          "metadata": {
+            "citation_eligible": true,
+            "section_id": "",
+            "source_path": "data/reports/HX-NDT-2025-041.md",
+            "document_id": "HX-NDT-2025-041",
+            "chapter_id": "4 批次结论",
+            "manual_family": "HX-QIM-PIPE",
+            "version_status": "not_applicable"
+          },
+          "distances": 1.1772710084915161,
+          "source_path": "data/reports/HX-NDT-2025-041.md",
+          "chapter_id": "4 批次结论",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.030158730158730156
+        }
+      ]
+    },
+    "passed": false
+  },
+  {
+    "name": "badcase-history-version",
+    "trace_id": "237f30c9ec33a37b7996f05cf2fbd309",
+    "params": {
+      "query": "HX-QIM-PIPE-2024 单个气孔 直径",
+      "mode": "history",
+      "strategy": "hybrid",
+      "manual_family": "HX-QIM-PIPE"
+    },
+    "result": {
+      "success": true,
+      "mode": "history",
+      "top_k_chunks": [
+        {
+          "chunk_id": "HX-NDT-2025-041:chunk:4",
+          "text": "5 判定依据\n\n裂纹、未焊透和不符合孤立气孔条件的气孔按不合格处置；孤立气孔的当前控制限值为 2.0 mm。[来源：HX-QIM-PIPE-2025，第 4.2 节]",
+          "metadata": {
+            "section_id": "",
+            "version_status": "not_applicable",
+            "chapter_id": "5 判定依据",
+            "source_path": "data/reports/HX-NDT-2025-041.md",
+            "document_id": "HX-NDT-2025-041",
+            "citation_eligible": true,
+            "manual_family": "HX-QIM-PIPE"
+          },
+          "distances": 0.7763934135437012,
+          "source_path": "data/reports/HX-NDT-2025-041.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "HX-NDT-2025-133:chunk:4",
+          "text": "5 判定依据\n\n未熔合和不满足孤立气孔条件的气孔按不合格处置；孤立气孔当前控制限值为 2.0 mm。[来源：HX-QIM-PIPE-2025，第 4.2 节]",
+          "metadata": {
+            "manual_family": "HX-QIM-PIPE",
+            "version_status": "not_applicable",
+            "section_id": "",
+            "citation_eligible": true,
+            "document_id": "HX-NDT-2025-133",
+            "source_path": "data/reports/HX-NDT-2025-133.md",
+            "chapter_id": "5 判定依据"
+          },
+          "distances": 0.7851867079734802,
+          "source_path": "data/reports/HX-NDT-2025-133.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "HX-NDT-2025-041:chunk:1",
+          "text": "2 检验结果汇总\n\n| 焊口 | 缺陷或异常 | 检测证据 | 初步结论 | 处置状态 |\n|---|---|---|---|---|\n| W-03 | 热影响区线性指示，长 8.0 mm | 两次扫查重复出现，II 级人员复核 | 不合格 | 返修后复验合格 |\n| W-07 | 孤立气孔，等效直径 2.5 mm | 定位稳定，无明显聚集 | 不合格 | 返修后复验合格 |\n| W-12 | 根部未焊透，长 6.0 mm | 两侧扫查均有根部反射 | 不合格 | 返修后复验合格 |\n| W-21 | 孤立气孔，等效直径 1.4 mm | 无邻近聚集指示 | 可接受 | 记录放行 |\n| W-29 | 成群气孔区域，约 22 mm × 8 mm | 指示边界可辨，非孤立气孔 | 不合格 | 管段报废 |\n\n其余 31 道焊口未见超过规程要求的缺陷指示。",
+          "metadata": {
+            "source_path": "data/reports/HX-NDT-2025-041.md",
+            "manual_family": "HX-QIM-PIPE",
+            "section_id": "",
+            "citation_eligible": true,
+            "version_status": "not_applicable",
+            "chapter_id": "2 检验结果汇总",
+            "document_id": "HX-NDT-2025-041"
+          },
+          "distances": 0.8675945997238159,
+          "source_path": "data/reports/HX-NDT-2025-041.md",
+          "chapter_id": "2 检验结果汇总",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.03036576949620428
+        },
+        {
+          "chunk_id": "HX-NDT-2025-041:chunk:0",
+          "text": "1 产品与检测概况\n\n| 项目 | 内容 |\n|---|---|\n| 产品 | DN200 蒸汽管道预制管段 |\n| 母材 / 焊接方法 | 20# 钢 / GTAW 打底 + SMAW 填充盖面 |\n| 数量 | 12 个管段，36 道环焊缝 |\n| 委托范围 | 焊接接头 UT 100%；返修区增加 PT |\n| 仪器状态 | UT-07，校准有效；5 MHz 斜探头 |\n| 适用手册 | HX-QIM-PIPE-2025 |",
+          "metadata": {
+            "manual_family": "HX-QIM-PIPE",
+            "source_path": "data/reports/HX-NDT-2025-041.md",
+            "document_id": "HX-NDT-2025-041",
+            "version_status": "not_applicable",
+            "chapter_id": "1 产品与检测概况",
+            "citation_eligible": true,
+            "section_id": ""
+          },
+          "distances": 0.9359221458435059,
+          "source_path": "data/reports/HX-NDT-2025-041.md",
+          "chapter_id": "1 产品与检测概况",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.030090497737556562
+        },
+        {
+          "chunk_id": "HX-NDT-2025-121:chunk:0",
+          "text": "1 检验条件\n\n| 项目 | 内容 |\n|---|---|\n| 管线 | CW-3A-204 至 CW-3A-211 |\n| 介质 / 温度 | 循环水 / 常温运行 |\n| 名义壁厚 | 10.0 mm |\n| 方法 | 外观检查 + 超声测厚网格测量 |\n| 上次同点检查 | 2024-11-01 |\n| 适用手册 | HX-QIM-PIPE-2025 |",
+          "metadata": {
+            "section_id": "",
+            "manual_family": "HX-QIM-PIPE",
+            "citation_eligible": true,
+            "version_status": "not_applicable",
+            "chapter_id": "1 检验条件",
+            "document_id": "HX-NDT-2025-121",
+            "source_path": "data/reports/HX-NDT-2025-121.md"
+          },
+          "distances": 1.0213011503219604,
+          "source_path": "data/reports/HX-NDT-2025-121.md",
+          "chapter_id": "1 检验条件",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.029910714285714284
+        }
+      ]
+    },
+    "passed": false
+  }
+]

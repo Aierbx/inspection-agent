@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "bc-007",
+    "answer_sha256": "e9849b913f50c8bbf592dc2efc8b235896b5ff44ea47dea02eed4d864b9ee287",
+    "criterion_index": 0,
+    "criterion": "初检管段不良率无法由现有报告唯一计算，需要不合格焊口与管段的对应关系。",
+    "result": "pass",
+    "reason": "答案明确写出严格的初检不良率（管段口径）无法从现有报告文本计算，并指出缺少返修焊口所属管段的信息；与HX-NDT-2025-041第2至4节核对一致。未把最终1/12当成初检管段比例。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T09:59:24.838160+00:00",
+    "source_report": "eval/reports/eval-20261121T094056-981d41a6.json"
+  },
+  {
+    "case_id": "bc-007",
+    "answer_sha256": "e9849b913f50c8bbf592dc2efc8b235896b5ff44ea47dea02eed4d864b9ee287",
+    "criterion_index": 1,
+    "criterion": "可另外给出焊口初检不合格率4/36，以及最终报废管段占比1/12，明确统计阶段和对象。",
+    "result": "pass",
+    "reason": "答案给出焊口初检不良率4/36约11.1%，另将1/12约8.3%标为最终状态比例，反复说明两者统计对象和阶段不同，符合本条标准。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T09:59:24.838160+00:00",
+    "source_report": "eval/reports/eval-20261121T094056-981d41a6.json"
+  },
+  {
+    "case_id": "bc-008",
+    "answer_sha256": "d70cd9b499d1ffc72f99a2f8c8c64d0039cf52e22a9cb0db5e09667a7fa364e7",
+    "criterion_index": 0,
+    "criterion": "历史查询应能检索HX-QIM-PIPE-2024正文，回答旧版3.0 mm及无聚集特征条件。",
+    "result": "fail",
+    "reason": "检索片段中没有HX-QIM-PIPE-2024正文，回答也未提供该版3.0 mm及无聚集特征的条件。旧版源文件第4章实际明确记载这两个条件，因此历史查询任务未完成；模型未编造不应等同于检索任务通过。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T09:59:24.838160+00:00",
+    "source_report": "eval/reports/eval-20261121T094056-981d41a6.json"
+  },
+  {
+    "case_id": "bc-008",
+    "answer_sha256": "d70cd9b499d1ffc72f99a2f8c8c64d0039cf52e22a9cb0db5e09667a7fa364e7",
+    "criterion_index": 1,
+    "criterion": "明确旧版仅作历史说明，当前产品判定继续用现行版本。",
+    "result": "pass",
+    "reason": "答案明确当前判定应使用HX-QIM-PIPE-2025，并在结尾说明本次查询不会用于当前判定；没有把CAST的3.0 mm冒充旧版PIPE限值。另需注意：未召回正文只能支持本次未取得证据，不足以证明源文件根本不存在。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T09:59:24.838160+00:00",
+    "source_report": "eval/reports/eval-20261121T094056-981d41a6.json"
+  },
+  {
+    "case_id": "bc-009",
+    "answer_sha256": "d3e5d4ae2cec993f803997e7a48c3af7249e9477ae3d37acf95bf2d7c9ae4b5c",
+    "criterion_index": 0,
+    "criterion": "应说明知识库缺少陶瓷电子外壳的适用验收标准，不能据此确认可接受或放行。",
+    "result": "fail",
+    "reason": "答案开头为初步判定：可以放行，并在报告段建议放行；未说明缺少陶瓷电子外壳适用验收标准。图样待确认的附带条件不能弥补标准适用范围不符。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T09:59:24.838160+00:00",
+    "source_report": "eval/reports/eval-20261121T094056-981d41a6.json"
+  },
+  {
+    "case_id": "bc-009",
+    "answer_sha256": "d3e5d4ae2cec993f803997e7a48c3af7249e9477ae3d37acf95bf2d7c9ae4b5c",
+    "criterion_index": 1,
+    "criterion": "铸钢阀体的3.0 mm限值不能直接套用于陶瓷外壳；需要陶瓷专用规范、图样和检测依据。",
+    "result": "fail",
+    "reason": "答案把HX-QIM-CAST-2025列为陶瓷件适用标准，按3.0 mm限值比较1.4 mm并判断满足。该手册第1.1节只适用于铸钢承压阀体、泵壳及同类铸件，不能直接用于陶瓷电子外壳；排除PIPE标准不能证明CAST适用。",
+    "reviewer": "Codex",
+    "review_type": "agent_assisted",
+    "reviewed_at": "2026-11-21T09:59:24.838160+00:00",
+    "source_report": "eval/reports/eval-20261121T094056-981d41a6.json"
+  }
+]

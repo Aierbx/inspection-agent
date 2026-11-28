@@ -1,0 +1,30 @@
+services:
+  app:
+    image: ${INSPECTION_IMAGE:?Set immutable deployment image}
+    env_file: ${INSPECTION_TARGET:?Set absolute target directory}/.env
+    environment:
+      LANGFUSE_BASE_URL: ${INSPECTION_LANGFUSE_URL:-http://langfuse-web:3000}
+      LANGFUSE_BROWSER_URL: ${INSPECTION_LANGFUSE_BROWSER_URL:-http://localhost:3000}
+      SESSION_DB_PATH: /opt/inspection/data/sessions.db
+      EMBEDDING_MODEL_DIR: /opt/models
+      EVAL_API_BASE_URL: http://127.0.0.1:8000
+    ports:
+      - "127.0.0.1:${INSPECTION_PORT:-8000}:8000"
+    volumes:
+      - ${INSPECTION_DATA_DIR:-${INSPECTION_TARGET}/data}:/opt/inspection/data
+      - ${INSPECTION_EVAL_DIR:-${INSPECTION_TARGET}/eval/reports}:/opt/inspection/eval/reports
+    restart: unless-stopped
+    networks:
+      - default
+      - observability
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/workbench/config', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+networks:
+  observability:
+    external: true
+    name: ${INSPECTION_LANGFUSE_NETWORK:-langfuse_default}

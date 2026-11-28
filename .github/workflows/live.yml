@@ -1,0 +1,60 @@
+name: Manual live acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-acceptance
+  cancel-in-progress: false
+jobs:
+  live:
+    # A dedicated trusted runner has the indexed KB and the model-bearing image.
+    runs-on: [self-hosted, Windows, X64, inspection-evaluation]
+    environment: evaluation
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Isolated real-provider baseline, prompt fault, restoration
+        shell: pwsh
+        env:
+          API_KEY: ${{ secrets.EVAL_API_KEY }}
+          BASE_URL: ${{ secrets.EVAL_BASE_URL }}
+          MODEL_NAME: ${{ vars.EVAL_MODEL_NAME }}
+          SOURCE_DATA: ${{ vars.INSPECTION_EVAL_SOURCE_DATA }}
+          RUNTIME_IMAGE: ${{ vars.INSPECTION_EVAL_IMAGE }}
+        run: |
+          if (-not $env:API_KEY -or -not $env:BASE_URL) { throw 'Configure evaluation API secrets' }
+          if (-not $env:SOURCE_DATA -or -not (Test-Path "$env:SOURCE_DATA/bm25_index.pkl")) { throw 'Configure indexed evaluation source data' }
+          if (-not $env:RUNTIME_IMAGE) { throw 'Configure prebuilt evaluation runtime image' }
+          if (-not $env:MODEL_NAME) { $env:MODEL_NAME = 'deepseek-flash' }
+          $output = Join-Path $env:RUNNER_TEMP "inspection-live-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Force -Path $output | Out-Null
+          try {
+            docker run --rm --env API_KEY --env BASE_URL --env MODEL_NAME --env LANGFUSE_TRACING_ENABLED=false --env PYTHONDONTWRITEBYTECODE=1 --mount "type=bind,source=$env:GITHUB_WORKSPACE,target=/workspace,readonly" --mount "type=bind,source=$env:SOURCE_DATA,target=/source-data,readonly" --mount "type=bind,source=$output,target=/ci-output" --workdir /workspace "$env:RUNTIME_IMAGE" python -m scripts.friday_acceptance --source-data /source-data --output-dir /ci-output
+            $result = $LASTEXITCODE
+            if (Test-Path "$output/summary.json") {
+              New-Item -ItemType Directory -Force -Path ci-artifacts/live | Out-Null
+              $raw = Get-Content "$output/summary.json" -Raw | ConvertFrom-Json
+              $safe = @{}
+              foreach ($key in @('passed','baseline_nine_green','fault_detected','restored_nine_green','prompt_source_unchanged','runtime_prompt_restored','baseline_prompt_sha256','fault_prompt_sha256','restored_prompt_sha256','baseline','fault','restored','demo_canary_absent')) {
+                $safe[$key] = $raw.$key
+              }
+              $safe | ConvertTo-Json -Depth 10 | Set-Content ci-artifacts/live/summary.json
+            }
+            if ($result -ne 0) { throw 'Live acceptance failed; inspect masked job log' }
+          } finally {
+            # Only the unique temporary directory created above; never the source KB.
+            $resolved = [IO.Path]::GetFullPath($output)
+            $allowed = [IO.Path]::GetFullPath($env:RUNNER_TEMP).TrimEnd('\') + '\'
+            if (-not $resolved.StartsWith($allowed, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe temporary output path' }
+            Remove-Item -LiteralPath $resolved -Recurse -Force
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-summary-${{ github.sha }}-${{ github.run_id }}
+          path: ci-artifacts/live/summary.json
+          retention-days: 14

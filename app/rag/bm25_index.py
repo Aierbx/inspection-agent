@@ -1,8 +1,14 @@
-import jieba
 import pickle
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from rank_bm25 import BM25Okapi
+
+from app.rag.tokenize import tokenize
+
+
+_TOKENIZER_VERSION = 1
+
 
 class BM25Index:
     def __init__(self):
@@ -11,7 +17,7 @@ class BM25Index:
 
     @staticmethod
     def _tokenize(text: str) -> list[str]:
-        return [token for token in jieba.lcut(text.lower()) if token.strip()]
+        return tokenize(text)
 
     def build(self, chunks: list[dict]) -> None:
         corpus = [self._tokenize(chunk["text"]) for chunk in chunks]
@@ -20,7 +26,10 @@ class BM25Index:
         self.chunks = list(chunks)
         self.model = model
 
-    def search(self, query: str, top_k: int = 5, where: dict | None = None) -> list[dict]:
+    def search(
+        self, query: str, top_k: int = 5, where: dict | None = None,
+        *, required_terms: set[str] | None = None,
+    ) -> list[dict]:
         if self.model is None or top_k < 1:
             return []
 
@@ -29,6 +38,7 @@ class BM25Index:
             return []
 
         scores = self.model.get_scores(query_tokens)
+        match_terms = required_terms or set(query_tokens)
         hits = []
 
         for chunk, score, term_counts in zip(self.chunks, scores, self.model.doc_freqs):
@@ -37,7 +47,7 @@ class BM25Index:
             if where and any(key not in metadata or metadata[key] != value for key, value in where.items()):
                 continue
 
-            if not any(token in term_counts for token in query_tokens):
+            if not match_terms.intersection(term_counts):
                 continue
 
             hits.append({
@@ -57,8 +67,20 @@ class BM25Index:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
 
-        with path.open("wb") as file:
-            pickle.dump({"chunks": self.chunks, "model": self.model}, file)
+        state = {
+            "chunks": self.chunks,
+            "model": self.model,
+            "tokenizer_version": _TOKENIZER_VERSION,
+        }
+        with NamedTemporaryFile(dir=path.parent, delete=False) as file:
+            temporary_path = Path(file.name)
+            try:
+                pickle.dump(state, file)
+                file.close()
+                temporary_path.replace(path)
+            finally:
+                file.close()
+                temporary_path.unlink(missing_ok=True)
 
     @classmethod
     def load(cls, path: str | Path) -> "BM25Index":
@@ -66,6 +88,9 @@ class BM25Index:
             state = pickle.load(file)
 
         index = cls()
-        index.chunks = state["chunks"]
-        index.model = state["model"]
+        if state.get("tokenizer_version") == _TOKENIZER_VERSION:
+            index.chunks = state["chunks"]
+            index.model = state["model"]
+        else:
+            index.build(state["chunks"])
         return index

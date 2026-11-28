@@ -1,0 +1,16 @@
+**
+!app/
+!app/**
+!docker/
+!docker/**
+!scripts/
+!scripts/seed_data.py
+!eval/
+!eval/*.py
+!eval/cases.json
+!eval/*.jsonl
+!eval/fixtures/
+!eval/fixtures/langfuse-badcases-2026-11-21.json
+!requirements.txt
+**/__pycache__/
+**/*.pyc

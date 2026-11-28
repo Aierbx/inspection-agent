@@ -1,0 +1,619 @@
+{
+  "query": "HX-QIM-PIPE-2024 单个气孔 可接受直径上限 附加条件",
+  "results": [
+    {
+      "mode": "history",
+      "strategy": "vector",
+      "hits": [
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:6",
+          "text": "第 4 章 焊接接头超声检测\n\nUT 前确认焊口号、表面状态、仪器性能和扫查范围。经确认的裂纹、未焊透、未熔合判为不合格；单个气孔等效直径不大于 3.0 mm 且无聚集特征时，可判为可接受。无法可靠区分的聚集性指示应复核。",
+          "metadata": {
+            "chapter_id": "第 4 章 焊接接头超声检测",
+            "section_id": "",
+            "document_id": "HX-QIM-PIPE-2024",
+            "citation_eligible": false,
+            "manual_family": "HX-QIM-PIPE",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "version_status": "archived"
+          },
+          "distances": 0.9715873003005981,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 4 章 焊接接头超声检测",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:9",
+          "text": "附录 A 版本控制\n\n本手册已由 HX-QIM-PIPE-2025 替代，旧版仅用于历史追溯，不得作为当前判定依据。",
+          "metadata": {
+            "chapter_id": "附录 A 版本控制",
+            "manual_family": "HX-QIM-PIPE",
+            "section_id": "",
+            "version_status": "archived",
+            "citation_eligible": false,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "document_id": "HX-QIM-PIPE-2024"
+          },
+          "distances": 0.9951996803283691,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "附录 A 版本控制",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:0",
+          "text": "第 1 章 总则与基础规范\n1.1 适用范围和依据\n\n适用于碳钢、低合金钢压力管道预制件的原材料验收、组对焊接、无损检测、返修、压力试验见证和出厂放行。检验应依据图样、合同技术条件、批准的 WPS/PQR、检验计划及现行受控文件执行。",
+          "metadata": {
+            "version_status": "archived",
+            "citation_eligible": false,
+            "manual_family": "HX-QIM-PIPE",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "document_id": "HX-QIM-PIPE-2024",
+            "section_id": "1.1 适用范围和依据",
+            "chapter_id": "第 1 章 总则与基础规范"
+          },
+          "distances": 1.0802748203277588,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 1 章 总则与基础规范",
+          "section_id": "1.1 适用范围和依据",
+          "version_status": "archived",
+          "citation_eligible": false
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:5",
+          "text": "第 3 章 焊接过程检验\n\n首件组对应确认坡口、错边、间隙、清洁度和焊材状态。施焊过程核对 WPS、焊工代号、预热/层间温度和焊材领用记录。外观检查发现裂纹、弧坑裂纹或影响承压边界的表面缺陷时，开立不符合项。",
+          "metadata": {
+            "citation_eligible": false,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "manual_family": "HX-QIM-PIPE",
+            "section_id": "",
+            "document_id": "HX-QIM-PIPE-2024",
+            "version_status": "archived",
+            "chapter_id": "第 3 章 焊接过程检验"
+          },
+          "distances": 1.1246833801269531,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 3 章 焊接过程检验",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:4",
+          "text": "第 2 章 原材料进厂与下料检验\n\n核对材料牌号、规格、炉批、质量证明文件和复验状态。钢板母材 UT 发现裂纹时判为不合格；单处分层投影面积不大于 120 mm² 且边界清晰时，可在非关键区域受控使用。材料标识转移后应能追溯至炉批。",
+          "metadata": {
+            "citation_eligible": false,
+            "section_id": "",
+            "document_id": "HX-QIM-PIPE-2024",
+            "version_status": "archived",
+            "manual_family": "HX-QIM-PIPE",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "第 2 章 原材料进厂与下料检验"
+          },
+          "distances": 1.1350388526916504,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 2 章 原材料进厂与下料检验",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false
+        }
+      ]
+    },
+    {
+      "mode": "history",
+      "strategy": "bm25",
+      "hits": [
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:9",
+          "text": "附录 A 版本控制\n\n本手册已由 HX-QIM-PIPE-2025 替代，旧版仅用于历史追溯，不得作为当前判定依据。",
+          "metadata": {
+            "section_id": "",
+            "citation_eligible": false,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "document_id": "HX-QIM-PIPE-2024",
+            "version_status": "archived",
+            "manual_family": "HX-QIM-PIPE",
+            "chapter_id": "附录 A 版本控制"
+          },
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "附录 A 版本控制",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "score": 11.213875034297924
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:6",
+          "text": "第 4 章 焊接接头超声检测\n\nUT 前确认焊口号、表面状态、仪器性能和扫查范围。经确认的裂纹、未焊透、未熔合判为不合格；单个气孔等效直径不大于 3.0 mm 且无聚集特征时，可判为可接受。无法可靠区分的聚集性指示应复核。",
+          "metadata": {
+            "manual_family": "HX-QIM-PIPE",
+            "document_id": "HX-QIM-PIPE-2024",
+            "section_id": "",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "第 4 章 焊接接头超声检测",
+            "version_status": "archived",
+            "citation_eligible": false
+          },
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 4 章 焊接接头超声检测",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "score": 9.438984205230529
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:4",
+          "text": "第 2 章 原材料进厂与下料检验\n\n核对材料牌号、规格、炉批、质量证明文件和复验状态。钢板母材 UT 发现裂纹时判为不合格；单处分层投影面积不大于 120 mm² 且边界清晰时，可在非关键区域受控使用。材料标识转移后应能追溯至炉批。",
+          "metadata": {
+            "version_status": "archived",
+            "manual_family": "HX-QIM-PIPE",
+            "citation_eligible": false,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "第 2 章 原材料进厂与下料检验",
+            "document_id": "HX-QIM-PIPE-2024",
+            "section_id": ""
+          },
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 2 章 原材料进厂与下料检验",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "score": 0.8616758355797223
+        }
+      ]
+    },
+    {
+      "mode": "history",
+      "strategy": "hybrid",
+      "hits": [
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:6",
+          "text": "第 4 章 焊接接头超声检测\n\nUT 前确认焊口号、表面状态、仪器性能和扫查范围。经确认的裂纹、未焊透、未熔合判为不合格；单个气孔等效直径不大于 3.0 mm 且无聚集特征时，可判为可接受。无法可靠区分的聚集性指示应复核。",
+          "metadata": {
+            "version_status": "archived",
+            "chapter_id": "第 4 章 焊接接头超声检测",
+            "manual_family": "HX-QIM-PIPE",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "citation_eligible": false,
+            "section_id": "",
+            "document_id": "HX-QIM-PIPE-2024"
+          },
+          "distances": 0.9715873003005981,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 4 章 焊接接头超声检测",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:9",
+          "text": "附录 A 版本控制\n\n本手册已由 HX-QIM-PIPE-2025 替代，旧版仅用于历史追溯，不得作为当前判定依据。",
+          "metadata": {
+            "version_status": "archived",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "document_id": "HX-QIM-PIPE-2024",
+            "manual_family": "HX-QIM-PIPE",
+            "section_id": "",
+            "citation_eligible": false,
+            "chapter_id": "附录 A 版本控制"
+          },
+          "distances": 0.9951996803283691,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "附录 A 版本控制",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:4",
+          "text": "第 2 章 原材料进厂与下料检验\n\n核对材料牌号、规格、炉批、质量证明文件和复验状态。钢板母材 UT 发现裂纹时判为不合格；单处分层投影面积不大于 120 mm² 且边界清晰时，可在非关键区域受控使用。材料标识转移后应能追溯至炉批。",
+          "metadata": {
+            "manual_family": "HX-QIM-PIPE",
+            "section_id": "",
+            "document_id": "HX-QIM-PIPE-2024",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "citation_eligible": false,
+            "chapter_id": "第 2 章 原材料进厂与下料检验",
+            "version_status": "archived"
+          },
+          "distances": 1.1350388526916504,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 2 章 原材料进厂与下料检验",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "rrf_score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:0",
+          "text": "第 1 章 总则与基础规范\n1.1 适用范围和依据\n\n适用于碳钢、低合金钢压力管道预制件的原材料验收、组对焊接、无损检测、返修、压力试验见证和出厂放行。检验应依据图样、合同技术条件、批准的 WPS/PQR、检验计划及现行受控文件执行。",
+          "metadata": {
+            "section_id": "1.1 适用范围和依据",
+            "manual_family": "HX-QIM-PIPE",
+            "chapter_id": "第 1 章 总则与基础规范",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "document_id": "HX-QIM-PIPE-2024",
+            "citation_eligible": false,
+            "version_status": "archived"
+          },
+          "distances": 1.0802748203277588,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 1 章 总则与基础规范",
+          "section_id": "1.1 适用范围和依据",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "rrf_score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "HX-QIM-PIPE-2024:chunk:5",
+          "text": "第 3 章 焊接过程检验\n\n首件组对应确认坡口、错边、间隙、清洁度和焊材状态。施焊过程核对 WPS、焊工代号、预热/层间温度和焊材领用记录。外观检查发现裂纹、弧坑裂纹或影响承压边界的表面缺陷时，开立不符合项。",
+          "metadata": {
+            "chapter_id": "第 3 章 焊接过程检验",
+            "document_id": "HX-QIM-PIPE-2024",
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "version_status": "archived",
+            "manual_family": "HX-QIM-PIPE",
+            "citation_eligible": false,
+            "section_id": ""
+          },
+          "distances": 1.1246833801269531,
+          "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+          "chapter_id": "第 3 章 焊接过程检验",
+          "section_id": "",
+          "version_status": "archived",
+          "citation_eligible": false,
+          "rrf_score": 0.015625
+        }
+      ]
+    },
+    {
+      "mode": "current",
+      "strategy": "vector",
+      "hits": [
+        {
+          "chunk_id": "HX-NDT-2025-041:chunk:4",
+          "text": "5 判定依据\n\n裂纹、未焊透和不符合孤立气孔条件的气孔按不合格处置；孤立气孔的当前控制限值为 2.0 mm。[来源：HX-QIM-PIPE-2025，第 4.2 节]",
+          "metadata": {
+            "citation_eligible": true,
+            "manual_family": "HX-QIM-PIPE",
+            "chapter_id": "5 判定依据",
+            "source_path": "data/reports/HX-NDT-2025-041.md",
+            "document_id": "HX-NDT-2025-041",
+            "version_status": "not_applicable",
+            "section_id": ""
+          },
+          "distances": 0.6352513432502747,
+          "source_path": "data/reports/HX-NDT-2025-041.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true
+        },
+        {
+          "chunk_id": "HX-NDT-2025-133:chunk:4",
+          "text": "5 判定依据\n\n未熔合和不满足孤立气孔条件的气孔按不合格处置；孤立气孔当前控制限值为 2.0 mm。[来源：HX-QIM-PIPE-2025，第 4.2 节]",
+          "metadata": {
+            "section_id": "",
+            "manual_family": "HX-QIM-PIPE",
+            "citation_eligible": true,
+            "version_status": "not_applicable",
+            "chapter_id": "5 判定依据",
+            "source_path": "data/reports/HX-NDT-2025-133.md",
+            "document_id": "HX-NDT-2025-133"
+          },
+          "distances": 0.6462693810462952,
+          "source_path": "data/reports/HX-NDT-2025-133.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true
+        },
+        {
+          "chunk_id": "HX-NDT-2025-073:chunk:1",
+          "text": "2 异常件明细\n\n| 序号 | 阀体编号 | 缺陷组合 | 证据与判定 | 处置 |\n|---|---|---|---|---|\n| 1 | CV-0807-04 | 单个气孔，直径 2.5 mm | 位于非关键承压区，周边无聚集特征；可接受 | 记录放行 |\n| 2 | CV-0807-09 | 单个气孔，直径 3.6 mm | 超过当前 3.0 mm 控制限值；不合格 | 局部清除、补焊、RT 复验合格 |\n| 3 | CV-0807-13 | 缩孔伴 3 个聚集气孔 | 不适用孤立气孔规则；待 MRB 评审 | 报废 |\n| 4 | CV-0807-17 | 转角线性指示，长 5.2 mm | 复评确认裂纹；不合格 | 报废 |\n| 5 | CV-0807-21 | 补焊区表面磁粉相关显示 | 清除后 MT 合格；补焊后 RT 合格 | 关闭 NCR |\n\n其余 19 件未见需处置的射线检测异常。",
+          "metadata": {
+            "source_path": "data/reports/HX-NDT-2025-073.md",
+            "document_id": "HX-NDT-2025-073",
+            "citation_eligible": true,
+            "version_status": "not_applicable",
+            "manual_family": "HX-QIM-CAST",
+            "chapter_id": "2 异常件明细",
+            "section_id": ""
+          },
+          "distances": 0.7243759632110596,
+          "source_path": "data/reports/HX-NDT-2025-073.md",
+          "chapter_id": "2 异常件明细",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true
+        },
+        {
+          "chunk_id": "HX-NDT-2025-073:chunk:4",
+          "text": "5 判定依据\n\n裂纹为不合格；孤立气孔仅在直径不大于 3.0 mm、无成群特征且满足图样要求时可接受。[来源：HX-QIM-CAST-2025，第 5.2 节]",
+          "metadata": {
+            "section_id": "",
+            "version_status": "not_applicable",
+            "document_id": "HX-NDT-2025-073",
+            "source_path": "data/reports/HX-NDT-2025-073.md",
+            "manual_family": "HX-QIM-CAST",
+            "chapter_id": "5 判定依据",
+            "citation_eligible": true
+          },
+          "distances": 0.7335092425346375,
+          "source_path": "data/reports/HX-NDT-2025-073.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true
+        },
+        {
+          "chunk_id": "HX-QIM-CAST-2025:chunk:0",
+          "text": "修订记录\n\n| 版本 | 生效日期 | 主要变化 |\n|---|---|---|\n| 2025.1 | 2025-04-01 | 收紧孤立气孔控制条件；增加批次冻结、补焊图像关联和 MRB 评审要求。 |",
+          "metadata": {
+            "document_id": "HX-QIM-CAST-2025",
+            "citation_eligible": true,
+            "section_id": "",
+            "source_path": "data/standards/HX-QIM-CAST-2025.md",
+            "version_status": "current",
+            "chapter_id": "修订记录",
+            "manual_family": "HX-QIM-CAST"
+          },
+          "distances": 0.769446849822998,
+          "source_path": "data/standards/HX-QIM-CAST-2025.md",
+          "chapter_id": "修订记录",
+          "section_id": "",
+          "version_status": "current",
+          "citation_eligible": true
+        }
+      ]
+    },
+    {
+      "mode": "current",
+      "strategy": "bm25",
+      "hits": [
+        {
+          "chunk_id": "HX-QIM-PIPE-2025:chunk:24",
+          "text": "第 10 章 引用方式\n\n引用本手册时标注文件号、版本和章节，例如：[来源：HX-QIM-PIPE-2025，第 4.2 节]。本版本替代 HX-QIM-PIPE-2024；回答当前问题时仅允许引用本版本。",
+          "metadata": {
+            "citation_eligible": true,
+            "manual_family": "HX-QIM-PIPE",
+            "section_id": "",
+            "version_status": "current",
+            "document_id": "HX-QIM-PIPE-2025",
+            "source_path": "data/standards/HX-QIM-PIPE-2025.md",
+            "chapter_id": "第 10 章 引用方式"
+          },
+          "source_path": "data/standards/HX-QIM-PIPE-2025.md",
+          "chapter_id": "第 10 章 引用方式",
+          "section_id": "",
+          "version_status": "current",
+          "citation_eligible": true,
+          "score": 15.76666054228134
+        },
+        {
+          "chunk_id": "HX-NDT-2025-073:chunk:4",
+          "text": "5 判定依据\n\n裂纹为不合格；孤立气孔仅在直径不大于 3.0 mm、无成群特征且满足图样要求时可接受。[来源：HX-QIM-CAST-2025，第 5.2 节]",
+          "metadata": {
+            "citation_eligible": true,
+            "chapter_id": "5 判定依据",
+            "document_id": "HX-NDT-2025-073",
+            "version_status": "not_applicable",
+            "source_path": "data/reports/HX-NDT-2025-073.md",
+            "manual_family": "HX-QIM-CAST",
+            "section_id": ""
+          },
+          "source_path": "data/reports/HX-NDT-2025-073.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "score": 15.041689780144873
+        },
+        {
+          "chunk_id": "HX-QIM-CAST-2025:chunk:16",
+          "text": "第 9 章 引用方式\n\n引用格式：[来源：HX-QIM-CAST-2025，第 5.2 节]。本版本替代 HX-QIM-CAST-2024；当前判定仅允许引用本版本。",
+          "metadata": {
+            "document_id": "HX-QIM-CAST-2025",
+            "manual_family": "HX-QIM-CAST",
+            "version_status": "current",
+            "section_id": "",
+            "source_path": "data/standards/HX-QIM-CAST-2025.md",
+            "citation_eligible": true,
+            "chapter_id": "第 9 章 引用方式"
+          },
+          "source_path": "data/standards/HX-QIM-CAST-2025.md",
+          "chapter_id": "第 9 章 引用方式",
+          "section_id": "",
+          "version_status": "current",
+          "citation_eligible": true,
+          "score": 13.287670968932842
+        },
+        {
+          "chunk_id": "HX-NDT-2025-133:chunk:4",
+          "text": "5 判定依据\n\n未熔合和不满足孤立气孔条件的气孔按不合格处置；孤立气孔当前控制限值为 2.0 mm。[来源：HX-QIM-PIPE-2025，第 4.2 节]",
+          "metadata": {
+            "source_path": "data/reports/HX-NDT-2025-133.md",
+            "citation_eligible": true,
+            "version_status": "not_applicable",
+            "chapter_id": "5 判定依据",
+            "section_id": "",
+            "document_id": "HX-NDT-2025-133",
+            "manual_family": "HX-QIM-PIPE"
+          },
+          "source_path": "data/reports/HX-NDT-2025-133.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "score": 13.00876988306311
+        },
+        {
+          "chunk_id": "HX-NDT-2025-096:chunk:4",
+          "text": "5 判定依据\n\n裂纹为不合格；单处分层仅在投影面积不大于 80 mm²、边界可区分且不位于关键区域时可接受。[来源：HX-QIM-PIPE-2025，第 2.2 节]",
+          "metadata": {
+            "citation_eligible": true,
+            "source_path": "data/reports/HX-NDT-2025-096.md",
+            "section_id": "",
+            "document_id": "HX-NDT-2025-096",
+            "manual_family": "HX-QIM-PIPE",
+            "chapter_id": "5 判定依据",
+            "version_status": "not_applicable"
+          },
+          "source_path": "data/reports/HX-NDT-2025-096.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "score": 12.946847229852201
+        }
+      ]
+    },
+    {
+      "mode": "current",
+      "strategy": "hybrid",
+      "hits": [
+        {
+          "chunk_id": "HX-NDT-2025-133:chunk:4",
+          "text": "5 判定依据\n\n未熔合和不满足孤立气孔条件的气孔按不合格处置；孤立气孔当前控制限值为 2.0 mm。[来源：HX-QIM-PIPE-2025，第 4.2 节]",
+          "metadata": {
+            "document_id": "HX-NDT-2025-133",
+            "manual_family": "HX-QIM-PIPE",
+            "version_status": "not_applicable",
+            "citation_eligible": true,
+            "source_path": "data/reports/HX-NDT-2025-133.md",
+            "chapter_id": "5 判定依据",
+            "section_id": ""
+          },
+          "distances": 0.6462693810462952,
+          "source_path": "data/reports/HX-NDT-2025-133.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "HX-NDT-2025-073:chunk:4",
+          "text": "5 判定依据\n\n裂纹为不合格；孤立气孔仅在直径不大于 3.0 mm、无成群特征且满足图样要求时可接受。[来源：HX-QIM-CAST-2025，第 5.2 节]",
+          "metadata": {
+            "citation_eligible": true,
+            "source_path": "data/reports/HX-NDT-2025-073.md",
+            "chapter_id": "5 判定依据",
+            "document_id": "HX-NDT-2025-073",
+            "section_id": "",
+            "manual_family": "HX-QIM-CAST",
+            "version_status": "not_applicable"
+          },
+          "distances": 0.7335092425346375,
+          "source_path": "data/reports/HX-NDT-2025-073.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "HX-NDT-2025-041:chunk:4",
+          "text": "5 判定依据\n\n裂纹、未焊透和不符合孤立气孔条件的气孔按不合格处置；孤立气孔的当前控制限值为 2.0 mm。[来源：HX-QIM-PIPE-2025，第 4.2 节]",
+          "metadata": {
+            "document_id": "HX-NDT-2025-041",
+            "manual_family": "HX-QIM-PIPE",
+            "chapter_id": "5 判定依据",
+            "version_status": "not_applicable",
+            "citation_eligible": true,
+            "section_id": "",
+            "source_path": "data/reports/HX-NDT-2025-041.md"
+          },
+          "distances": 0.6352513432502747,
+          "source_path": "data/reports/HX-NDT-2025-041.md",
+          "chapter_id": "5 判定依据",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.031544957774465976
+        },
+        {
+          "chunk_id": "HX-NDT-2025-073:chunk:1",
+          "text": "2 异常件明细\n\n| 序号 | 阀体编号 | 缺陷组合 | 证据与判定 | 处置 |\n|---|---|---|---|---|\n| 1 | CV-0807-04 | 单个气孔，直径 2.5 mm | 位于非关键承压区，周边无聚集特征；可接受 | 记录放行 |\n| 2 | CV-0807-09 | 单个气孔，直径 3.6 mm | 超过当前 3.0 mm 控制限值；不合格 | 局部清除、补焊、RT 复验合格 |\n| 3 | CV-0807-13 | 缩孔伴 3 个聚集气孔 | 不适用孤立气孔规则；待 MRB 评审 | 报废 |\n| 4 | CV-0807-17 | 转角线性指示，长 5.2 mm | 复评确认裂纹；不合格 | 报废 |\n| 5 | CV-0807-21 | 补焊区表面磁粉相关显示 | 清除后 MT 合格；补焊后 RT 合格 | 关闭 NCR |\n\n其余 19 件未见需处置的射线检测异常。",
+          "metadata": {
+            "document_id": "HX-NDT-2025-073",
+            "chapter_id": "2 异常件明细",
+            "section_id": "",
+            "manual_family": "HX-QIM-CAST",
+            "source_path": "data/reports/HX-NDT-2025-073.md",
+            "version_status": "not_applicable",
+            "citation_eligible": true
+          },
+          "distances": 0.7243759632110596,
+          "source_path": "data/reports/HX-NDT-2025-073.md",
+          "chapter_id": "2 异常件明细",
+          "section_id": "",
+          "version_status": "not_applicable",
+          "citation_eligible": true,
+          "rrf_score": 0.03057889822595705
+        },
+        {
+          "chunk_id": "HX-QIM-CAST-2025:chunk:10",
+          "text": "第 5 章 射线与表面无损检测\n5.2 射线评定\n\n经确认的裂纹为不合格。单个孤立气孔仅在直径不大于 3.0 mm、周边无成群特征且满足图样要求时，方可判为可接受。缩孔、疏松、夹渣和成群气孔不适用孤立气孔尺寸规则，应结合承压区等级、壁厚和图样技术条件进行评审。图像疑似异常但无法定性时结论为待复核，不得放行。",
+          "metadata": {
+            "citation_eligible": true,
+            "section_id": "5.2 射线评定",
+            "version_status": "current",
+            "manual_family": "HX-QIM-CAST",
+            "chapter_id": "第 5 章 射线与表面无损检测",
+            "document_id": "HX-QIM-CAST-2025",
+            "source_path": "data/standards/HX-QIM-CAST-2025.md"
+          },
+          "distances": 0.8531543612480164,
+          "source_path": "data/standards/HX-QIM-CAST-2025.md",
+          "chapter_id": "第 5 章 射线与表面无损检测",
+          "section_id": "5.2 射线评定",
+          "version_status": "current",
+          "citation_eligible": true,
+          "rrf_score": 0.02857142857142857
+        }
+      ]
+    }
+  ],
+  "after_sync_preview": {
+    "success": true,
+    "mode": "dry_run",
+    "all_source_files": [
+      "data/standards/HX-QIM-CAST-2024.md",
+      "data/standards/HX-QIM-CAST-2025.md",
+      "data/standards/HX-QIM-PIPE-2024.md",
+      "data/standards/HX-QIM-PIPE-2025.md",
+      "data/reports/HX-NDT-2025-041.md",
+      "data/reports/HX-NDT-2025-073.md",
+      "data/reports/HX-NDT-2025-096.md",
+      "data/reports/HX-NDT-2025-121.md",
+      "data/reports/HX-NDT-2025-133.md"
+    ],
+    "new_files": [],
+    "changed_files": [],
+    "unchanged_files": [
+      "data/standards/HX-QIM-CAST-2024.md",
+      "data/standards/HX-QIM-CAST-2025.md",
+      "data/standards/HX-QIM-PIPE-2024.md",
+      "data/standards/HX-QIM-PIPE-2025.md",
+      "data/reports/HX-NDT-2025-041.md",
+      "data/reports/HX-NDT-2025-073.md",
+      "data/reports/HX-NDT-2025-096.md",
+      "data/reports/HX-NDT-2025-121.md",
+      "data/reports/HX-NDT-2025-133.md"
+    ],
+    "deleted_files": [],
+    "eligibility_changed_files": [],
+    "catalog_changed": false,
+    "embedding_changed": false,
+    "requires_rebuild": false,
+    "indexed_files": [],
+    "rebuild_reason": "",
+    "message": "变更预览完成，未写入向量库"
+  }
+}

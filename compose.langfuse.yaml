@@ -1,0 +1,130 @@
+x-langfuse-environment: &langfuse-environment
+  NEXTAUTH_URL: ${INSPECTION_LANGFUSE_BROWSER_URL:-http://localhost:3000}
+  DATABASE_URL: postgresql://langfuse:${OBS_DB_PASSWORD:-langfuse-local-db}@obs-postgres:5432/langfuse
+  SALT: ${OBS_SALT:-inspection-local-dev-salt}
+  ENCRYPTION_KEY: ${OBS_ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://obs-clickhouse:9000
+  CLICKHOUSE_URL: http://obs-clickhouse:8123
+  CLICKHOUSE_USER: langfuse
+  CLICKHOUSE_PASSWORD: ${OBS_CLICKHOUSE_PASSWORD:-langfuse-local-clickhouse}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: obs-redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${OBS_REDIS_PASSWORD:-langfuse-local-redis}
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${OBS_MINIO_PASSWORD:-langfuse-local-storage}
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://obs-minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+
+x-langfuse-dependencies: &langfuse-dependencies
+  obs-postgres:
+    condition: service_healthy
+  obs-clickhouse:
+    condition: service_healthy
+  obs-redis:
+    condition: service_healthy
+  obs-minio:
+    condition: service_healthy
+
+services:
+  app:
+    depends_on:
+      langfuse-web:
+        condition: service_healthy
+  langfuse-web:
+    image: docker.langfuse.com/langfuse/langfuse:${OBS_LANGFUSE_TAG:-4}
+    restart: unless-stopped
+    depends_on: *langfuse-dependencies
+    ports:
+      - "127.0.0.1:${INSPECTION_LANGFUSE_PORT:-3000}:3000"
+    environment:
+      <<: *langfuse-environment
+      HOSTNAME: 0.0.0.0
+      NEXTAUTH_SECRET: ${OBS_AUTH_SECRET:-inspection-local-dev-auth-secret}
+      LANGFUSE_INIT_ORG_ID: ${OBS_INIT_ORG_ID:-}
+      LANGFUSE_INIT_ORG_NAME: ${OBS_INIT_ORG_NAME:-}
+      LANGFUSE_INIT_PROJECT_ID: ${LANGFUSE_PROJECT_ID:-}
+      LANGFUSE_INIT_PROJECT_NAME: ${OBS_INIT_PROJECT_NAME:-}
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_INIT_USER_EMAIL: ${OBS_INIT_USER_EMAIL:-}
+      LANGFUSE_INIT_USER_NAME: ${OBS_INIT_USER_NAME:-}
+      LANGFUSE_INIT_USER_PASSWORD: ${OBS_INIT_USER_PASSWORD:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/public/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  langfuse-worker:
+    image: docker.langfuse.com/langfuse/langfuse-worker:${OBS_LANGFUSE_TAG:-4}
+    restart: unless-stopped
+    depends_on: *langfuse-dependencies
+    environment: *langfuse-environment
+  obs-postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_DB: langfuse
+      POSTGRES_PASSWORD: ${OBS_DB_PASSWORD:-langfuse-local-db}
+    volumes:
+      - obs_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "langfuse", "-d", "langfuse"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  obs-clickhouse:
+    image: clickhouse/clickhouse-server:${OBS_CLICKHOUSE_TAG:-26.3.62.3}
+    restart: unless-stopped
+    user: "101:101"
+    environment:
+      CLICKHOUSE_USER: langfuse
+      CLICKHOUSE_PASSWORD: ${OBS_CLICKHOUSE_PASSWORD:-langfuse-local-clickhouse}
+    volumes:
+      - obs_clickhouse:/var/lib/clickhouse
+      - obs_clickhouse_logs:/var/log/clickhouse-server
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  obs-redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${OBS_REDIS_PASSWORD:-langfuse-local-redis}", "--maxmemory-policy", "noeviction"]
+    environment:
+      REDISCLI_AUTH: ${OBS_REDIS_PASSWORD:-langfuse-local-redis}
+    volumes:
+      - obs_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  obs-minio:
+    image: cgr.dev/chainguard/minio
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command: ["mkdir -p /data/langfuse && exec minio server --address :9000 /data"]
+    environment:
+      MINIO_ROOT_USER: langfuse
+      MINIO_ROOT_PASSWORD: ${OBS_MINIO_PASSWORD:-langfuse-local-storage}
+    volumes:
+      - obs_minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  obs_pg:
+  obs_clickhouse:
+  obs_clickhouse_logs:
+  obs_redis:
+  obs_minio:

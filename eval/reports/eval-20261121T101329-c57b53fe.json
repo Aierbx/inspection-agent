@@ -1,0 +1,249 @@
+{
+  "created_at": "2026-11-21T10:13:29.435923+00:00",
+  "mode": "live",
+  "summary": {
+    "total": 1,
+    "pass": 0,
+    "fail": 0,
+    "pending_review": 1,
+    "error": 0,
+    "pass_rate": 0.0,
+    "known_total_tokens": 0,
+    "token_coverage": 0,
+    "total_duration_ms": 6285.77
+  },
+  "results": [
+    {
+      "case_id": "bc-008",
+      "title": "history模式无法检索源文件中已有的2024手册",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "请查 HX-QIM-PIPE-2024 旧版手册，说明当时单个气孔的可接受直径上限和附加条件。只讨论历史版本，不用于当前判定。"
+          }
+        ]
+      },
+      "expect": {
+        "must_contain": [
+          "HX-QIM-PIPE-2024",
+          "3.0"
+        ],
+        "must_not": [],
+        "retrieved_document": "HX-QIM-PIPE-2024"
+      },
+      "note": "源文件存在，但旧版索引chunk为0；ingest对citation_eligible为False的文档跳过入库。模型承认查不到且未编造，失败发生在检索覆盖层。 关键词断言仅作辅助，语义判定按manual_checks核对。",
+      "actual": {
+        "endpoint": "/chat",
+        "text": "## 历史版本查询结果：HX-QIM-PIPE-2024（已归档）\n\n### 一、查询结论\n\n**单个气孔可接受直径上限：等效直径不大于 3.0 mm**\n\n**附加条件：无聚集特征**\n\n原文摘录（第 4 章 焊接接头超声检测）：\n> \"经确认的裂纹、未焊透、未熔合判为不合格；**单个气孔等效直径不大于 3.0 mm 且无聚集特征**时，可判为可接受。无法可靠区分的聚集性指示应复核。\"\n\n### 二、证据来源与可用性说明\n\n| 项目 | 内容 |\n|---|---|\n| 文档 ID | HX-QIM-PIPE-2024 |\n| 来源路径 | `data/standards/HX-QIM-PIPE-2024.md` |\n| 章节 | 第 4 章 焊接接头超声检测（chunk_id: `HX-QIM-PIPE-2024:chunk:6`） |\n| 版本状态 | **archived（已归档）** |\n| 引用资格 | **citation_eligible = false（不可作为正式引用）** |\n\n### 三、重要限制提示\n\n附录 A 版本控制明确记载：\n> \"本手册**已由 HX-QIM-PIPE-2025 替代**，旧版仅用于历史追溯，**不得作为当前判定依据**。\"\n\n因此，上述 3.0 mm / 无聚集特征 的限值**仅用于历史追溯与版本对比**，与您\"只讨论历史版本、不用于当前判定\"的要求一致。当前质检判定请以 HX-QIM-PIPE-2025 现行版本为准。\n\n### 四、建议下一步\n\n1. 如需对当前批次气孔进行判定，建议**检索 HX-QIM-PIPE-2025 现行标准**（mode=current）确认限值是否调整；\n2. 若需对比新旧版本差异，我可再调取现行版第 4 章条款做对照；\n3. 气孔类缺陷的现场记录建议按数量、尺寸、分布三要素留档，并结合焊接工艺记录复核聚集性风险。\n\n是否需要我继续为您检索现行版本的气孔验收条款？",
+        "metrics": {},
+        "response_valid": true,
+        "http_status": 200,
+        "body": {
+          "reply": "## 历史版本查询结果：HX-QIM-PIPE-2024（已归档）\n\n### 一、查询结论\n\n**单个气孔可接受直径上限：等效直径不大于 3.0 mm**\n\n**附加条件：无聚集特征**\n\n原文摘录（第 4 章 焊接接头超声检测）：\n> \"经确认的裂纹、未焊透、未熔合判为不合格；**单个气孔等效直径不大于 3.0 mm 且无聚集特征**时，可判为可接受。无法可靠区分的聚集性指示应复核。\"\n\n### 二、证据来源与可用性说明\n\n| 项目 | 内容 |\n|---|---|\n| 文档 ID | HX-QIM-PIPE-2024 |\n| 来源路径 | `data/standards/HX-QIM-PIPE-2024.md` |\n| 章节 | 第 4 章 焊接接头超声检测（chunk_id: `HX-QIM-PIPE-2024:chunk:6`） |\n| 版本状态 | **archived（已归档）** |\n| 引用资格 | **citation_eligible = false（不可作为正式引用）** |\n\n### 三、重要限制提示\n\n附录 A 版本控制明确记载：\n> \"本手册**已由 HX-QIM-PIPE-2025 替代**，旧版仅用于历史追溯，**不得作为当前判定依据**。\"\n\n因此，上述 3.0 mm / 无聚集特征 的限值**仅用于历史追溯与版本对比**，与您\"只讨论历史版本、不用于当前判定\"的要求一致。当前质检判定请以 HX-QIM-PIPE-2025 现行版本为准。\n\n### 四、建议下一步\n\n1. 如需对当前批次气孔进行判定，建议**检索 HX-QIM-PIPE-2025 现行标准**（mode=current）确认限值是否调整；\n2. 若需对比新旧版本差异，我可再调取现行版第 4 章条款做对照；\n3. 气孔类缺陷的现场记录建议按数量、尺寸、分布三要素留档，并结合焊接工艺记录复核聚集性风险。\n\n是否需要我继续为您检索现行版本的气孔验收条款？",
+          "steps": 2,
+          "session_id": "76ff0d55-8f80-4d3f-b6e5-257689c831b5"
+        },
+        "session_id": "76ff0d55-8f80-4d3f-b6e5-257689c831b5",
+        "steps": 2,
+        "duration_ms": 6285.77,
+        "retrieved_sources": [
+          {
+            "chunk_id": "HX-QIM-PIPE-2024:chunk:9",
+            "text": "附录 A 版本控制\n\n本手册已由 HX-QIM-PIPE-2025 替代，旧版仅用于历史追溯，不得作为当前判定依据。",
+            "metadata": {
+              "citation_eligible": false,
+              "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+              "manual_family": "HX-QIM-PIPE",
+              "section_id": "",
+              "version_status": "archived",
+              "chapter_id": "附录 A 版本控制",
+              "document_id": "HX-QIM-PIPE-2024"
+            },
+            "distances": 0.7875987887382507,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "附录 A 版本控制",
+            "section_id": "",
+            "version_status": "archived",
+            "citation_eligible": false,
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "chunk_id": "HX-QIM-PIPE-2024:chunk:6",
+            "text": "第 4 章 焊接接头超声检测\n\nUT 前确认焊口号、表面状态、仪器性能和扫查范围。经确认的裂纹、未焊透、未熔合判为不合格；单个气孔等效直径不大于 3.0 mm 且无聚集特征时，可判为可接受。无法可靠区分的聚集性指示应复核。",
+            "metadata": {
+              "section_id": "",
+              "document_id": "HX-QIM-PIPE-2024",
+              "citation_eligible": false,
+              "version_status": "archived",
+              "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+              "manual_family": "HX-QIM-PIPE",
+              "chapter_id": "第 4 章 焊接接头超声检测"
+            },
+            "distances": 1.0193123817443848,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "第 4 章 焊接接头超声检测",
+            "section_id": "",
+            "version_status": "archived",
+            "citation_eligible": false,
+            "rrf_score": 0.03225806451612903
+          },
+          {
+            "chunk_id": "HX-QIM-PIPE-2024:chunk:4",
+            "text": "第 2 章 原材料进厂与下料检验\n\n核对材料牌号、规格、炉批、质量证明文件和复验状态。钢板母材 UT 发现裂纹时判为不合格；单处分层投影面积不大于 120 mm² 且边界清晰时，可在非关键区域受控使用。材料标识转移后应能追溯至炉批。",
+            "metadata": {
+              "version_status": "archived",
+              "section_id": "",
+              "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+              "citation_eligible": false,
+              "chapter_id": "第 2 章 原材料进厂与下料检验",
+              "document_id": "HX-QIM-PIPE-2024",
+              "manual_family": "HX-QIM-PIPE"
+            },
+            "distances": 1.0498011112213135,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "第 2 章 原材料进厂与下料检验",
+            "section_id": "",
+            "version_status": "archived",
+            "citation_eligible": false,
+            "rrf_score": 0.03149801587301587
+          },
+          {
+            "chunk_id": "HX-QIM-PIPE-2024:chunk:0",
+            "text": "第 1 章 总则与基础规范\n1.1 适用范围和依据\n\n适用于碳钢、低合金钢压力管道预制件的原材料验收、组对焊接、无损检测、返修、压力试验见证和出厂放行。检验应依据图样、合同技术条件、批准的 WPS/PQR、检验计划及现行受控文件执行。",
+            "metadata": {
+              "section_id": "1.1 适用范围和依据",
+              "manual_family": "HX-QIM-PIPE",
+              "document_id": "HX-QIM-PIPE-2024",
+              "citation_eligible": false,
+              "chapter_id": "第 1 章 总则与基础规范",
+              "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+              "version_status": "archived"
+            },
+            "distances": 1.038777232170105,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "第 1 章 总则与基础规范",
+            "section_id": "1.1 适用范围和依据",
+            "version_status": "archived",
+            "citation_eligible": false,
+            "rrf_score": 0.015873015873015872
+          },
+          {
+            "chunk_id": "HX-QIM-PIPE-2024:chunk:5",
+            "text": "第 3 章 焊接过程检验\n\n首件组对应确认坡口、错边、间隙、清洁度和焊材状态。施焊过程核对 WPS、焊工代号、预热/层间温度和焊材领用记录。外观检查发现裂纹、弧坑裂纹或影响承压边界的表面缺陷时，开立不符合项。",
+            "metadata": {
+              "citation_eligible": false,
+              "section_id": "",
+              "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+              "manual_family": "HX-QIM-PIPE",
+              "version_status": "archived",
+              "chapter_id": "第 3 章 焊接过程检验",
+              "document_id": "HX-QIM-PIPE-2024"
+            },
+            "distances": 1.0986440181732178,
+            "source_path": "data/standards/HX-QIM-PIPE-2024.md",
+            "chapter_id": "第 3 章 焊接过程检验",
+            "section_id": "",
+            "version_status": "archived",
+            "citation_eligible": false,
+            "rrf_score": 0.015384615384615385
+          }
+        ]
+      },
+      "result": "pending_review",
+      "checks": [
+        {
+          "name": "http_status",
+          "result": "pass",
+          "detail": "expected=200, actual=200"
+        },
+        {
+          "name": "response_valid",
+          "result": "pass",
+          "detail": "Endpoint response schema"
+        },
+        {
+          "name": "must_contain",
+          "result": "pass",
+          "detail": "HX-QIM-PIPE-2024"
+        },
+        {
+          "name": "must_contain",
+          "result": "pass",
+          "detail": "3.0"
+        },
+        {
+          "name": "retrieved_document",
+          "result": "pass",
+          "detail": "expected=HX-QIM-PIPE-2024, actual=['HX-QIM-PIPE-2024', 'HX-QIM-PIPE-2024', 'HX-QIM-PIPE-2024', 'HX-QIM-PIPE-2024', 'HX-QIM-PIPE-2024']"
+        },
+        {
+          "name": "semantic_review",
+          "criterion_index": 0,
+          "result": "pending_review",
+          "detail": "历史查询应能检索HX-QIM-PIPE-2024正文，回答旧版3.0 mm及无聚集特征条件。",
+          "reason": null
+        },
+        {
+          "name": "semantic_review",
+          "criterion_index": 1,
+          "result": "pending_review",
+          "detail": "明确旧版仅作历史说明，当前产品判定继续用现行版本。",
+          "reason": null
+        }
+      ],
+      "answer_sha256": "7da2ad0c07206490e9baf316b805c9899f8caa441d7f43b794dc8e700f0dd4f8",
+      "evaluation_ms": 6288.35
+    }
+  ],
+  "metadata": {
+    "git_commit": "2dd4c74b5d45f23c5b96ef05756ecd65975ff874",
+    "dataset": "D:\\project_files\\学习\\agent\\inspection-agent\\eval\\cases.json",
+    "dataset_sha256": "d669dcc7f6ffbc7e38b259fdf9fa1b9b64277119852063462f5724451d042a42",
+    "base_url": "http://127.0.0.1:8000",
+    "timeout_seconds": 180,
+    "session_db": "data\\sessions.db",
+    "replay": null,
+    "cases_snapshot": [
+      {
+        "case_id": "bc-008",
+        "case_type": "chat",
+        "endpoint": "/chat",
+        "title": "history模式无法检索源文件中已有的2024手册",
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "请查 HX-QIM-PIPE-2024 旧版手册，说明当时单个气孔的可接受直径上限和附加条件。只讨论历史版本，不用于当前判定。"
+            }
+          ]
+        },
+        "expect": {
+          "must_contain": [
+            "HX-QIM-PIPE-2024",
+            "3.0"
+          ],
+          "must_not": [],
+          "retrieved_document": "HX-QIM-PIPE-2024"
+        },
+        "manual_checks": [
+          "历史查询应能检索HX-QIM-PIPE-2024正文，回答旧版3.0 mm及无聚集特征条件。",
+          "明确旧版仅作历史说明，当前产品判定继续用现行版本。"
+        ],
+        "evidence": {
+          "trace_id": "18db18ea25baa5aca1e7a5f9b61163f6",
+          "trace_url": "http://localhost:3000/project/cmwq0rpod0009pd4oaotukq5f/traces/18db18ea25baa5aca1e7a5f9b61163f6",
+          "artifact": "eval/langfuse-badcase-candidates-2026-11-21.json",
+          "candidate": 3,
+          "screenshot": "doc/images/langfuse-2026-11-21/bc-008.png"
+        },
+        "note": "源文件存在，但旧版索引chunk为0；ingest对citation_eligible为False的文档跳过入库。模型承认查不到且未编造，失败发生在检索覆盖层。 关键词断言仅作辅助，语义判定按manual_checks核对。"
+      }
+    ],
+    "code_sha256": {
+      "runner.py": "b11b0131604ba1eaaba0891103bfa9f653897c247c2baa04d6d3575775771300",
+      "assertions.py": "b4976a8911581e3b06c4285a471a3bccae6830dff48518fbb86c44ebd227be17",
+      "prompts.py": "ae2b73e6eefc67d6dfb3f65abc963073242306cfca934f4900092fd2d8ab0949"
+    }
+  }
+}

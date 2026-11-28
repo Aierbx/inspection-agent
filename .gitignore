@@ -8,6 +8,7 @@ __pycache__/
 /data/index_manifest/
 /data/bm25_index.pkl
 /data/index_backups/
+/data/data.zip
 
 # 本地历史上下文
 /data/sessions.db
@@ -21,6 +22,7 @@ __pycache__/
 /.idea/
 /.vscode/
 .pytest_cache/
+ci-artifacts/
 
 # 临时文件
 ~$*

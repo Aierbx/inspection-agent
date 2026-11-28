@@ -1,6 +1,8 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, model_validator, PrivateAttr
 from typing import Literal
 from datetime import datetime
+
+from app.config import RetrievalStrategy
 
 # 消息schema
 class Message(BaseModel):
@@ -10,11 +12,22 @@ class Message(BaseModel):
 class AgentRequest(BaseModel):
     messages: list[Message]
     session_id: str | None = None  # Day 3 后用于多轮记忆
+    report_id: str | None = Field(default=None, min_length=1, max_length=64)
+    version_id: int | None = Field(default=None, ge=1)
+    request_id: str | None = Field(default=None, pattern=r"^[a-fA-F0-9-]{32,36}$")
+
+    @model_validator(mode="after")
+    def check_report_selection(self):
+        if (self.report_id is None) != (self.version_id is None):
+            raise ValueError("report_id 和 version_id 必须同时提供")
+        return self
 
 class ChatResponse(BaseModel):
     reply: str
     steps: int    # agent 实际走了几步，便于你观察行为
     session_id: str | None = None
+    trace_id: str | None = None
+    report_updated: dict | None = None
 
 class ModelCitation(BaseModel):
     chunk_id: str
@@ -24,11 +37,6 @@ class VerifiedCitation(ModelCitation):
     doc_id: str
     section: str
 
-class GenerateResponse(BaseModel):
-    draft: str
-    citations: list[VerifiedCitation]
-    status: Literal["draft", "needs_review"]
-
 class DefectJudgment(BaseModel):
     judgment: Literal["合格", "不合格", "待复核"]
 
@@ -36,6 +44,36 @@ class ReportModelOutput(BaseModel):
     draft: str
     citations: list[ModelCitation]
     defect_judgments: list[DefectJudgment]
+
+
+class GenerateResponse(BaseModel):
+    _generation_model: object = PrivateAttr(default=None)
+    session_id: str
+    version: int
+    event_id: str
+    created_at: datetime
+    instruction: str | None = None
+    draft: str
+    citations: list[VerifiedCitation]
+    unverified_citations: list[str] = Field(default_factory=list)
+    defect_judgments: list[DefectJudgment]
+    status: Literal["draft", "needs_review"]
+    trace_id: str | None = None
+    restored_from_version: int | None = None
+    generation_strategy: Literal['single', 'multi'] | None = None
+    quality_checks: dict | None = None
+    engineering_metrics: dict | None = None
+
+
+class RestoreReportRequest(BaseModel):
+    source_version: int = Field(ge=1)
+    expected_latest_version: int = Field(ge=1)
+
+
+class RefineReportRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=64)
+    base_version: int | None = Field(default=None, ge=1)
+    instruction: str = Field(min_length=1, max_length=4000)
 
 # 检测算法返回的结构化结果
 class Quality_Metrics(BaseModel):
@@ -132,4 +170,4 @@ class Search_Knowledge_Base_Data(BaseModel):
         ge=1,
         description="表示当前RAG检索阶段选择最佳的k个chunk，默认 5，服务端最多返回 5 条。"
     )
-    strategy: Literal["vector", "bm25", "hybrid"] = "hybrid"
+    strategy: RetrievalStrategy | None = Field(default=None, description="省略时使用服务配置的检索策略。")

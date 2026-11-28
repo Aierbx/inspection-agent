@@ -1,0 +1,30 @@
+{"query":"W-21","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-041","expect_section":"2","expect_text":["W-21"],"type":"案例事实"}
+{"query":"W-21 焊口最后怎么处理？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-041","expect_section":"2","expect_text":["W-21","记录放行"],"type":"案例事实"}
+{"query":"管道焊缝孤立气孔 2.0 mm 可以放行吗？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"4.2","expect_text":["2.0 mm","无聚集特征","满足图样要求"],"type":"数值条款"}
+{"query":"铸钢阀体射线检测中，单个孤立气孔的直径上限是多少？还要符合哪些条件？","mode":"current","manual_family":"HX-QIM-CAST","expect_doc":"HX-QIM-CAST-2025","expect_section":"5.2","expect_text":["3.0 mm","无成群特征","满足图样要求"],"type":"数值条款"}
+{"query":"钢板母材超声检测发现单处分层，允许受控使用的投影面积上限是多少？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"2.2","expect_text":["80 mm²","边界可区分","关键区域"],"type":"数值条款"}
+{"query":"管道焊缝超声检测的算法置信度低于多少时，要由授权人员人工复核？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"4.2","expect_text":["0.80","授权人员人工复核"],"type":"数值条款"}
+{"query":"在役管道的局部减薄率超过多少时，要开缺陷工单并组织工程评估？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"8","expect_text":["15%","工程评估"],"type":"数值条款"}
+{"query":"管道补焊后，复验范围要从缺陷两端各向外延伸至少多少？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"6.2","expect_text":["50 mm","原检测方法复验"],"type":"数值条款"}
+{"query":"W-29 焊口最后怎么处理？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-041","expect_section":"2","expect_text":["W-29","管段报废"],"type":"案例事实"}
+{"query":"CV-0807-09 的气孔直径是多少，后来如何处置？","mode":"current","manual_family":"HX-QIM-CAST","expect_doc":"HX-NDT-2025-073","expect_section":"2","expect_text":["CV-0807-09","3.6 mm","RT 复验合格"],"type":"案例事实"}
+{"query":"钢板 P-08 发现单处分层后是怎么处理的？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-096","expect_section":"2","expect_text":["P-08","整板隔离，退货"],"type":"案例事实"}
+{"query":"CW-3A-207 的线性痕迹能确认是裂纹吗？下一步做什么？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-121","expect_section":"2","expect_text":["CW-3A-207","不能确认裂纹","MT/PT"],"type":"案例事实"}
+{"query":"C3-W08 的密集气孔导致同班焊口追加了什么检查，涉及几道焊口？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-133","expect_section":"3","expect_text":["C3-W08","其余 7 道焊口","追加 UT"],"type":"案例事实"}
+{"query":"返修后，哪些地方还要再检查？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"6.2","expect_text":["返修区","缺陷端部外延","原检测方法复验"],"type":"流程条款"}
+{"query":"管道焊口还没获批，现场能先把缺陷补掉吗？动工前要走什么手续？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"6.1","expect_text":["返修前提交申请","未经批准不得擅自补焊"],"type":"流程条款"}
+{"query":"管道材料出了问题，同一炉次还有料没用，缺陷切掉后剩下的料要怎么处理？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"2.3","expect_text":["冻结同炉批","重新标识","复验"],"type":"流程条款"}
+{"query":"阀体修补完了，还没重新拍片，能先安排压力试验吗？","mode":"current","manual_family":"HX-QIM-CAST","expect_doc":"HX-QIM-CAST-2025","expect_section":"6.2","expect_text":["原 RT 方法复验","未完成复验不得转入压力试验"],"type":"流程条款"}
+{"query":"同一炉出来的阀体接连出现相似异常，还没检完的和等着转序的怎么处理？","mode":"current","manual_family":"HX-QIM-CAST","expect_doc":"HX-QIM-CAST-2025","expect_section":"7","expect_text":["冻结未检和待转序产品","扩大检查范围"],"type":"流程条款"}
+{"query":"CW-3A-207","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-121","expect_section":"2","expect_text":["CW-3A-207","不能确认裂纹","MT/PT"],"type":"案例事实"}
+{"query":"W-21 完整处置","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-041","expect_section":"2","expect_text":["W-21","1.4 mm","记录放行"],"type":"案例事实"}
+{"query":"w-12","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-041","expect_section":"2","expect_text":["W-12","根部未焊透","返修后复验合格"],"type":"案例事实"}
+{"query":"CV-0807-17 是什么缺陷？怎么处理的？","mode":"current","manual_family":"HX-QIM-CAST","expect_doc":"HX-NDT-2025-073","expect_section":"2","expect_text":["CV-0807-17","复评确认裂纹","报废"],"type":"案例事实"}
+{"query":"A2-W04 返修之后还做了什么复检？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-133","expect_section":"2","expect_text":["A2-W04","返修后 UT 合格","装配复检合格"],"type":"案例事实"}
+{"query":"WO-25-441 的风险评估什么时候做完？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-NDT-2025-121","expect_section":"3","expect_text":["WO-25-441","下次计划停机前完成风险评估"],"type":"案例事实"}
+{"query":"进厂材料的炉批和质保文件对不上，仓库能先收货投产吗？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"2.1","expect_text":["炉批、证明文件或标识无法匹配","按不符合项隔离"],"type":"流程条款"}
+{"query":"第一件焊接准备检查没通过，同样工艺的其他件还能开焊吗？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"3.1","expect_text":["暂停同条件批量施焊","完成调整和复核后方可继续"],"type":"流程条款"}
+{"query":"一道焊口已经返修过两次，还能直接做第三次吗？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"6.2","expect_text":["累计返修达到两次","暂停返修并进行技术质量联合评审"],"type":"流程条款"}
+{"query":"管段无损检测报告写着可接受，但不符合项还没关，能签发出厂放行吗？","mode":"current","manual_family":"HX-QIM-PIPE","expect_doc":"HX-QIM-PIPE-2025","expect_section":"7","expect_text":["不能代替最终放行","未关闭 NCR","不得签发出厂放行"],"type":"流程条款"}
+{"query":"承压关键区的阀体缺陷准备补焊，要先交给谁评审？","mode":"current","manual_family":"HX-QIM-CAST","expect_doc":"HX-QIM-CAST-2025","expect_section":"6.1","expect_text":["承压关键区","必须进入 MRB"],"type":"流程条款"}
+{"query":"阀体补焊留档时，修补前后的片子要怎么关联？","mode":"current","manual_family":"HX-QIM-CAST","expect_doc":"HX-QIM-CAST-2025","expect_section":"6.2","expect_text":["返修前后图像关联号","按原 RT 方法复验"],"type":"流程条款"}
