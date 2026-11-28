@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "event_id": "EXPAND-08",
+  "production_line_id": "DEMO-LINE-01",
+  "product_model": "陶瓷电子外壳",
+  "batch_id": "DEMO-TEST-08",
+  "inspection_device_id": "DEMO-DEVICE-01",
+  "triggered_at": "2026-11-28T10:00:00+08:00",
+  "quality_metrics": {
+    "inspected_count": 1,
+    "qualified_count": 0,
+    "unqualified_count": 1,
+    "defect_rate": 1.0,
+    "historical_defect_rate": 0.02,
+    "alert_threshold": 0.05
+  },
+  "defect_result": [
+    {
+      "defect_type": "气孔",
+      "defect_description": "发现1.4 mm孤立气孔、无聚集；本件是电子外壳，不是氧化铝绝缘套管，材料牌号和验收图样未提供。",
+      "defect_count": 1,
+      "affected_product_count": 1,
+      "min_confidence": 0.9,
+      "avg_confidence": 0.93,
+      "max_confidence": 0.96,
+      "evidence_refs": []
+    }
+  ]
+}

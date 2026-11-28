@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "event_id": "EXPAND-04",
+  "production_line_id": "DEMO-LINE-01",
+  "product_model": "PA66连接器外壳",
+  "batch_id": "DEMO-TEST-04",
+  "inspection_device_id": "DEMO-DEVICE-01",
+  "triggered_at": "2026-11-28T10:00:00+08:00",
+  "quality_metrics": {
+    "inspected_count": 1,
+    "qualified_count": 0,
+    "unqualified_count": 1,
+    "defect_rate": 1.0,
+    "historical_defect_rate": 0.02,
+    "alert_threshold": 0.05
+  },
+  "defect_result": [
+    {
+      "defect_type": "气泡",
+      "defect_description": "同为0.6 mm气泡，位于密封槽，显微确认功能壁存在空洞，装配泄漏。",
+      "defect_count": 1,
+      "affected_product_count": 1,
+      "min_confidence": 0.9,
+      "avg_confidence": 0.93,
+      "max_confidence": 0.96,
+      "evidence_refs": []
+    }
+  ]
+}

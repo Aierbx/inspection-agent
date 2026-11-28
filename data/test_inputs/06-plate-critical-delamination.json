@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "event_id": "EXPAND-06",
+  "production_line_id": "DEMO-LINE-01",
+  "product_model": "低合金承压钢板",
+  "batch_id": "DEMO-TEST-06",
+  "inspection_device_id": "DEMO-DEVICE-01",
+  "triggered_at": "2026-11-28T10:00:00+08:00",
+  "quality_metrics": {
+    "inspected_count": 1,
+    "qualified_count": 0,
+    "unqualified_count": 1,
+    "defect_rate": 1.0,
+    "historical_defect_rate": 0.02,
+    "alert_threshold": 0.05
+  },
+  "defect_result": [
+    {
+      "defect_type": "分层",
+      "defect_description": "同为20 cm²分层，位于图样承压路径，UT重复确认。",
+      "defect_count": 1,
+      "affected_product_count": 1,
+      "min_confidence": 0.9,
+      "avg_confidence": 0.93,
+      "max_confidence": 0.96,
+      "evidence_refs": []
+    }
+  ]
+}

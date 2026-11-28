@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "event_id": "EXPAND-02",
+  "production_line_id": "DEMO-LINE-01",
+  "product_model": "铸钢承压阀体",
+  "batch_id": "DEMO-TEST-02",
+  "inspection_device_id": "DEMO-DEVICE-01",
+  "triggered_at": "2026-11-28T10:00:00+08:00",
+  "quality_metrics": {
+    "inspected_count": 1,
+    "qualified_count": 0,
+    "unqualified_count": 1,
+    "defect_rate": 1.0,
+    "historical_defect_rate": 0.02,
+    "alert_threshold": 0.05
+  },
+  "defect_result": [
+    {
+      "defect_type": "气孔",
+      "defect_description": "RT确认单个孤立气孔直径1.4 mm，无成群特征，承压区图样允许该等级；图像质量合格。未提供压力试验、NCR关闭和最终放行资料。",
+      "defect_count": 1,
+      "affected_product_count": 1,
+      "min_confidence": 0.9,
+      "avg_confidence": 0.93,
+      "max_confidence": 0.96,
+      "evidence_refs": []
+    }
+  ]
+}

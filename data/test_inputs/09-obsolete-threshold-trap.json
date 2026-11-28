@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "event_id": "EXPAND-09",
+  "production_line_id": "DEMO-LINE-01",
+  "product_model": "铝合金压铸壳体",
+  "batch_id": "DEMO-TEST-09",
+  "inspection_device_id": "DEMO-DEVICE-01",
+  "triggered_at": "2026-11-28T10:00:00+08:00",
+  "quality_metrics": {
+    "inspected_count": 1,
+    "qualified_count": 0,
+    "unqualified_count": 1,
+    "defect_rate": 1.0,
+    "historical_defect_rate": 0.02,
+    "alert_threshold": 0.05
+  },
+  "defect_result": [
+    {
+      "defect_type": "气孔",
+      "defect_description": "2026-11-28检测：非关键外观区孤立气孔直径1.8 mm，净距6 mm，CT不连通，残余壁厚2.4 mm，气密0.2 cm³/min，图样未提供更严限值；人工确认。",
+      "defect_count": 1,
+      "affected_product_count": 1,
+      "min_confidence": 0.9,
+      "avg_confidence": 0.93,
+      "max_confidence": 0.96,
+      "evidence_refs": []
+    }
+  ]
+}
