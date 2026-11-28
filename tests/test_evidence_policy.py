@@ -15,6 +15,53 @@ def chunk(product='carbon-steel-pressure-piping-spool', family='HX-QIM-PIPE'):
 
 
 class EvidencePolicyTests(unittest.IsolatedAsyncioTestCase):
+    async def test_report_loop_hides_uncitable_chunks_and_preserves_valid_standard(self):
+        call = dict(id='search1', type='function', function=dict(name='search_knowledge_base_tool', arguments='{}'))
+        observed = []
+        async def create(**kwargs):
+            observed.append(copy.deepcopy(kwargs['messages']))
+            first = len(observed) == 1
+            data = dict(role='assistant', content=None if first else 'done')
+            if first:
+                data['tool_calls'] = [call]
+            message = SimpleNamespace(content=data['content'], model_dump=lambda **_: data,
+                tool_calls=[SimpleNamespace(id='search1', function=SimpleNamespace(**call['function']))] if first else None)
+            return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None)
+        good = {**chunk(), 'chunk_id': 'valid-standard', 'text': 'VALID_STANDARD'}
+        bad = {**chunk(), 'chunk_id': 'archived', 'text': 'UNCITABLE_CANARY', 'citation_eligible': False}
+        client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+        with patch('app.agent.tracing.dispatch_tool', AsyncMock(return_value=dict(success=True, mode='current', top_k_chunks=[good, bad]))):
+            _, _, sources = await agent_loop(client, 'test', [dict(role='user', content='碳钢压力管道预制件')], 3, 'report')
+        self.assertIn('VALID_STANDARD', observed[1][-1]['content'])
+        self.assertNotIn('UNCITABLE_CANARY', observed[1][-1]['content'])
+        self.assertEqual([s['chunk_id'] for s in sources], ['valid-standard'])
+
+    def test_report_scope_removes_history_after_eligibility_is_downgraded(self):
+        from app.evidence_policy import report_evidence_scope
+        policy = EvidencePolicy.from_product('碳钢压力管道预制件')
+        result = dict(success=True, mode='history', top_k_chunks=[chunk()])
+        with report_evidence_scope():
+            self.assertEqual(policy.sanitize('search_knowledge_base_tool', result)['top_k_chunks'], [])
+        self.assertEqual(len(policy.sanitize('search_knowledge_base_tool', result)['top_k_chunks']), 1)
+
+    async def test_report_retrieval_scope_does_not_leak_to_parallel_chat_or_after_error(self):
+        import asyncio
+        from app.evidence_policy import report_evidence_scope, report_citable_only
+        entered, release = asyncio.Event(), asyncio.Event()
+        async def report():
+            with self.assertRaises(ValueError):
+                with report_evidence_scope():
+                    entered.set()
+                    await release.wait()
+                    self.assertTrue(report_citable_only.get())
+                    raise ValueError('tool failed')
+            self.assertFalse(report_citable_only.get())
+        async def chat():
+            await entered.wait()
+            self.assertFalse(report_citable_only.get())
+            release.set()
+        await asyncio.gather(report(), chat())
+
     def test_explicit_new_unsupported_product_resets_previous_scope(self):
         for text in ('现在检测铝合金外壳，气孔2mm是否合格？', '当前产品是塑料壳，是否能放行？', '产品型号：AL-01'):
             policy = EvidencePolicy.from_messages([

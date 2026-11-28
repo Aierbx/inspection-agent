@@ -7,7 +7,7 @@ from contextlib import aclosing
 from app.prompts import SYSTEM_PROMPT, REPORT_SYSTEM_PROMPT
 from app.agent.tools import get_tool_schema
 from app.config import Settings
-from app.evidence_policy import EvidencePolicy
+from app.evidence_policy import EvidencePolicy, report_evidence_scope
 from app.llm import chat_stream
 from app.chat_tracing import trace_operation
 from app.agent.tracing import execute_tool, record_generation
@@ -99,11 +99,13 @@ async def agent_loop(
             else:
                 if counters is not None:
                     counters['tool_calls'] = counters.get('tool_calls', 0) + 1
-                tool_res = await (tool_executor or execute_tool)(
-                    name, tool_call.function.arguments,
-                    tool_timeout or settings.TOOL_TIMEOUT_SECONDS, langfuse_client, steps,
-                )
-            tool_res = policy.sanitize(name, tool_res)
+                with report_evidence_scope(mode == 'report'):
+                    tool_res = await (tool_executor or execute_tool)(
+                        name, tool_call.function.arguments,
+                        tool_timeout or settings.TOOL_TIMEOUT_SECONDS, langfuse_client, steps,
+                    )
+            with report_evidence_scope(mode == 'report'):
+                tool_res = policy.sanitize(name, tool_res)
             if tool_call.function.name == "search_knowledge_base_tool" and tool_res.get("success"):
                 for chunk in tool_res["top_k_chunks"]:
                     retrieved_sources.append({

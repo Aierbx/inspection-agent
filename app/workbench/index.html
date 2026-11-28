@@ -4,112 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agent Studio · 质检工作台</title>
-  <link rel="stylesheet" href="/workbench/assets/studio-tailwind.css?v=4" />
-  <script src="/workbench/assets/vendor/markdown-it.min.js" defer></script>
-  <script src="/workbench/assets/vendor/lucide-0.468.0.min.js" defer></script>
-  <script src="/workbench/assets/markdown.js" defer></script>
-  <script src="/workbench/assets/trace_view.js" defer></script>
-  <script src="/workbench/assets/vendor/chart-4.4.1.umd.min.js" defer></script>
-  <script src="/workbench/assets/studio-layout.js?v=5" defer></script>
-  <script src="/workbench/assets/studio.js?v=7" defer></script>
-  <script src="/workbench/assets/studio-report-jobs.js?v=2" defer></script>
-  <script src="/workbench/assets/studio-experiments.js?v=5" defer></script>
-  <script src="/workbench/assets/studio-report-comparison.js?v=1" defer></script>
-  <script src="/workbench/assets/studio-evaluation.js?v=9" defer></script>
-  <script src="/workbench/assets/studio-observability.js?v=8" defer></script>
-  <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(113, 113, 122, 0.6); }
 
-    .md-prose h1 { font-size: 1.25rem; font-weight: 700; margin: 0.4rem 0 0.5rem; padding-bottom: 0.35rem; border-bottom: 1px solid #e4e4e7; color: #18181b; }
-    .dark .md-prose h1 { border-color: #27272a; color: #f4f4f5; }
-    .md-prose h2 { font-size: 1.02rem; font-weight: 600; margin: 0.8rem 0 0.35rem; color: #27272a; }
-    .dark .md-prose h2 { color: #e4e4e7; }
-    .md-prose p { margin: 0.45rem 0; line-height: 1.7; font-size: 0.88rem; color: #3f3f46; }
-    .dark .md-prose p { color: #d4d4d8; }
-    .md-prose ul, .md-prose ol { padding-left: 1.3rem; margin: 0.4rem 0; font-size: 0.88rem; color: #3f3f46; }
-    .dark .md-prose ul, .dark .md-prose ol { color: #d4d4d8; }
-    .md-prose ul { list-style-type: disc; }
-    .md-prose li { margin: 0.2rem 0; line-height: 1.6; }
-    .md-prose strong { font-weight: 600; color: #09090b; }
-    .dark .md-prose strong { color: #ffffff; }
-    .md-prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.82em; background: rgba(99, 102, 241, 0.12); color: #4f46e5; padding: 0.1rem 0.35rem; border-radius: 4px; }
-    .dark .md-prose code { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
-    .md-prose blockquote { border-left: 3px solid #6366f1; padding: 0.4rem 0.85rem; margin: 0.65rem 0; background: rgba(99, 102, 241, 0.06); border-radius: 0 6px 6px 0; font-size: 0.86rem; }
-    .md-prose table { width: 100%; border-collapse: collapse; margin: 0.65rem 0; font-size: 0.82rem; }
-    .md-prose th, .md-prose td { border: 1px solid #e4e4e7; padding: 0.45rem 0.65rem; text-align: left; }
-    .dark .md-prose th, .dark .md-prose td { border-color: #27272a; }
-    .md-prose th { background: #f4f4f5; font-weight: 600; }
-    .dark .md-prose th { background: #18181b; }
 
-    .prompt-var {
-      background: rgba(99, 102, 241, 0.18);
-      color: #818cf8;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-    }
-    html:not(.dark) .prompt-var {
-      background: rgba(79, 70, 229, 0.1);
-      color: #4f46e5;
-      border-color: rgba(79, 70, 229, 0.25);
-    }
 
-    @keyframes canvasFlash {
-      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55); border-color: #6366f1; }
-      40% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.15); border-color: #818cf8; }
-      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
-    }
-    .canvas-flash { animation: canvasFlash 1.2s ease-out; }
 
-    @keyframes slideInRight {
-      from { transform: translateX(100%); opacity: 0.6; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-    .drawer-enter { animation: slideInRight 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-    @keyframes modalPop {
-      from { transform: scale(0.96); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .modal-pop { animation: modalPop 0.16s ease-out forwards; }
 
-    @keyframes toastIn {
-      from { transform: translateY(10px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .toast-in { animation: toastIn 0.2s ease-out forwards; }
-  
-    .table-scroll { overflow-x: auto; }
-    .trace-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-    .trace-panel { margin: .35rem 0; padding: .3rem .5rem; border: 1px solid #71717a55; border-radius: .35rem; }
-    .trace-panel summary { cursor: pointer; }
-    .studio-form label { display: block; }
-    .studio-form [hidden] { display: none !important; }
-    #lftab-experiments select { color-scheme: dark; color: #f1f5f9; }
-    #lftab-experiments select option { background: #172033; color: #f8fafc; }
-    #studio-run-select, #studio-eval-baseline { width: min(36rem, 60vw); min-width: 0; }
-    #studio-run-description { overflow-wrap: anywhere; }
-    #studio-run-description p { margin: .35rem 0; }
-    .studio-form :is(select, input[type="text"], input[type="datetime-local"], textarea) {
-      max-width: 100%; min-width: 0; border: 1px solid #71717a55; border-radius: .45rem;
-      padding: .35rem .55rem; background: transparent; color: inherit;
-    }
-    .dark .studio-form option { background: #18181b; }
-    .studio-eval-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; }
-    .studio-case-list { max-height: 13rem; overflow: auto; }
-    .studio-case-list label { padding: .3rem; }
-    .studio-form input[type="checkbox"] { margin-inline-end: .5rem; }
-    .studio-form button:disabled { opacity: .45; cursor: not-allowed; }
-    button[aria-pressed="true"] { background: #6366f133; }
-    #chat-input { min-width: 0; }
-    #chat-messages { overflow-anchor: none; }
-    @media (max-width: 640px) { #view-workspace { overflow-y: auto; } #chat-main-pane { min-height: 52vh; } }
-  </style>
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/workbench/assets/studio-tailwind.css?v=5" />
+<link rel="stylesheet" href="/workbench/assets/studio-theme.css?v=3" />
 </head>
 <body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 antialiased h-screen flex flex-col overflow-hidden selection:bg-indigo-500/30">
 
@@ -342,453 +252,653 @@
   </section>
 
   <!-- ==================== VIEW 3: LANGFUSE 监控与评测台 ==================== -->
-  <section id="view-langfuse" class="hidden flex-1 flex-col min-h-0 overflow-hidden bg-zinc-50 dark:bg-[#09090b]">
+  <section id="view-langfuse" class="hidden flex-1 flex-col min-h-0 overflow-hidden">
     <!-- 4 Sub-Tabs -->
-    <div class="bg-white dark:bg-[#0c0c10] border-b border-zinc-200 dark:border-zinc-800/90 px-4 lg:px-6 flex items-center justify-between gap-4 shrink-0">
+    <div class="bg-[#0e121a] border-b border-[#232938] px-4 lg:px-6 flex items-center justify-between gap-4 shrink-0">
       <div class="flex items-center gap-1 overflow-x-auto">
-        <button onclick="switchLfTab('dashboard')" data-lftab="dashboard" class="lftab-btn flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
+        <button onclick="switchLfTab('dashboard')" data-lftab="dashboard" class="lftab-btn flex items-center gap-1.5 px-4 py-3 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>总览 (Dashboard)
         </button>
-        <button onclick="switchLfTab('traces')" data-lftab="traces" class="lftab-btn flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
+        <button onclick="switchLfTab('traces')" data-lftab="traces" class="lftab-btn flex items-center gap-1.5 px-4 py-3 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
           <i data-lucide="activity" class="w-4 h-4"></i>链路追踪 (Traces)
         </button>
-        <button onclick="switchLfTab('experiments')" data-lftab="experiments" class="lftab-btn flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
+        <button onclick="switchLfTab('experiments')" data-lftab="experiments" class="lftab-btn flex items-center gap-1.5 px-4 py-3 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
           <i data-lucide="flask-round" class="w-4 h-4"></i>评测与数据集 (Datasets &amp; Experiments)
         </button>
-        <button onclick="switchLfTab('prompts')" data-lftab="prompts" class="lftab-btn flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
+        <button onclick="switchLfTab('prompts')" data-lftab="prompts" class="lftab-btn flex items-center gap-1.5 px-4 py-3 text-sm font-medium border-b-2 transition cursor-pointer whitespace-nowrap">
           <i data-lucide="file-code-2" class="w-4 h-4"></i>提示词与工具 (Prompts &amp; Tools)
         </button>
       </div>
-      <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
-        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Langfuse 项目追踪
+      <span class="hidden md:inline-flex items-center gap-2 text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Langfuse 实时观测
       </span>
     </div>
 
     <div class="flex-1 overflow-y-auto p-4 lg:p-6">
 
-      <!-- ===== LF TAB 1: DASHBOARD ===== -->
-      <div id="lftab-dashboard" class="hidden max-w-7xl mx-auto space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
-          <p id="studio-overview-status" role="status"></p>
-          <button id="studio-overview-more" onclick="loadLfTraces(true)" class="hidden p-2 rounded border border-zinc-500/30">加载更多追踪</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div class="p-4 rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90">
-            <p class="text-xs text-zinc-500 dark:text-zinc-400">已加载追踪</p>
-            <p id="lf-kpi-total" class="text-2xl font-bold font-mono mt-1">—</p>
+      <!-- ===== LF TAB 1: DASHBOARD (10-Day Interactive Overview) ===== -->
+      <div id="lftab-dashboard" class="hidden lf-container space-y-5">
+        <!-- Header bar -->
+        <div class="lf-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-sm font-bold text-slate-100">近 10 天运行健康总览</h2>
+              <span id="overview-range-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">近 10 天全量</span>
+            </div>
+            <p id="studio-overview-status" role="status" class="text-xs text-slate-400 mt-1">正在汇总近 10 天调用记录…</p>
           </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90">
-            <p class="text-xs text-zinc-500 dark:text-zinc-400">平均请求耗时</p>
-            <p id="lf-kpi-ttft" class="text-2xl font-bold font-mono mt-1 text-sky-600 dark:text-sky-400">—</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90">
-            <p class="text-xs text-zinc-500 dark:text-zinc-400">聊天追踪</p>
-            <p id="lf-kpi-tokens" class="text-2xl font-bold font-mono mt-1 text-indigo-600 dark:text-indigo-400">—</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90">
-            <p class="text-xs text-zinc-500 dark:text-zinc-400">报告接口追踪</p>
-            <p id="lf-kpi-update-rate" class="text-2xl font-bold font-mono mt-1 text-amber-600 dark:text-amber-400">—</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="overview-presets" class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#0b0e14] border border-[#232938]">
+              <button type="button" onclick="setOverviewPreset(10)" data-preset="10" class="lf-btn text-xs py-1 px-2.5 lf-btn-active">近 10 天</button>
+              <button type="button" onclick="setOverviewPreset(7)" data-preset="7" class="lf-btn text-xs py-1 px-2.5">近 7 天</button>
+              <button type="button" onclick="setOverviewPreset(3)" data-preset="3" class="lf-btn text-xs py-1 px-2.5">近 3 天</button>
+              <button type="button" onclick="setOverviewPreset(1)" data-preset="1" class="lf-btn text-xs py-1 px-2.5">今天</button>
+            </div>
+            <button id="overview-refresh" type="button" onclick="loadLfTraces(false, true)" class="lf-btn">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i><span>刷新 10 天数据</span>
+            </button>
+            <button id="studio-overview-more" onclick="loadLfTraces(true)" class="hidden lf-btn" hidden>重新加载区间</button>
           </div>
         </div>
 
+        <!-- 4 KPI Cards (Dynamically linked to dragged date range) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="lf-card p-5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>选中区间请求总量</span>
+              <i data-lucide="activity" class="w-4 h-4 text-indigo-400"></i>
+            </div>
+            <p id="lf-kpi-total" class="text-2xl font-bold font-mono text-slate-100">—</p>
+            <p id="lf-kpi-total-sub" class="text-[11px] text-slate-500">拖动下方曲线区间可实时重算</p>
+          </div>
+          <div class="lf-card p-5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>平均请求耗时</span>
+              <i data-lucide="clock" class="w-4 h-4 text-sky-400"></i>
+            </div>
+            <p id="lf-kpi-ttft" class="text-2xl font-bold font-mono text-sky-400">—</p>
+            <p id="lf-kpi-ttft-sub" class="text-[11px] text-slate-500">端到端平均响应延迟</p>
+          </div>
+          <div class="lf-card p-5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>对话问答追踪 (Chat)</span>
+              <i data-lucide="message-square-text" class="w-4 h-4 text-indigo-400"></i>
+            </div>
+            <p id="lf-kpi-tokens" class="text-2xl font-bold font-mono text-indigo-400">—</p>
+            <p id="lf-kpi-chat-sub" class="text-[11px] text-slate-500">chat / chat-stream 占比</p>
+          </div>
+          <div class="lf-card p-5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>报告接口追踪 (Report)</span>
+              <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <p id="lf-kpi-update-rate" class="text-2xl font-bold font-mono text-amber-400">—</p>
+            <p id="lf-kpi-report-sub" class="text-[11px] text-slate-500">report-generate / report-refine</p>
+          </div>
+        </div>
+
+        <!-- Trend Chart + Interactive 10-Day Brush & Scenario Breakdown -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="lg:col-span-2 p-5 rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90">
-            <div class="flex items-center justify-between mb-3">
+          <div class="lg:col-span-2 lf-card p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-semibold">每日请求量</h3>
+                <h3 class="text-sm font-semibold text-slate-100">每日请求量趋势 (近 10 天 · 支持拖动区间联动)</h3>
+                <p class="text-xs text-slate-400 mt-0.5">拖动下方时间轴双滑块，或点击曲线节点选择单日，上方 KPI 与右侧分布图同步刷新</p>
               </div>
-              <div class="flex items-center gap-3 text-xs">
-                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>请求量</span>
+              <div class="flex items-center gap-3 text-xs text-slate-300">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>选中区间</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>未选日期</span>
               </div>
             </div>
-            <div class="h-64 w-full">
+
+            <div class="h-64 w-full relative">
               <canvas id="lfTrendChart" role="img" aria-label="每日请求量"></canvas>
             </div>
+
+            <!-- Interactive Dual-Handle Range Brush -->
+            <div class="lf-subcard p-3.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-slate-400 flex items-center gap-1.5">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-400"></i>
+                  <span>时间轴区间拖选：</span>
+                  <strong id="overview-range-label" class="font-mono text-indigo-300">—</strong>
+                </span>
+                <button id="overview-range-reset" type="button" onclick="setOverviewPreset(10)" class="text-xs text-indigo-400 hover:text-indigo-300 underline cursor-pointer">恢复全部 10 天</button>
+              </div>
+              <div class="lf-brush-wrap">
+                <div class="lf-brush-rail"></div>
+                <div id="overview-range-fill" class="lf-brush-fill" style="left:0%;width:100%"></div>
+                <input id="overview-range-start" type="range" min="0" max="9" value="0" step="1" aria-label="起始日期" class="lf-brush-input" oninput="onOverviewRangeInput('start')" />
+                <input id="overview-range-end" type="range" min="0" max="9" value="9" step="1" aria-label="结束日期" class="lf-brush-input" oninput="onOverviewRangeInput('end')" />
+              </div>
+              <div id="overview-range-ticks" class="flex items-center justify-between text-[10px] font-mono text-slate-500"></div>
+            </div>
           </div>
 
-          <div class="p-5 rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90 flex flex-col">
-            <h3 class="text-sm font-semibold">场景分布 (Scenario Breakdown)</h3>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-3">按追踪名称分组</p>
+          <div class="lf-card p-5 flex flex-col">
+            <h3 class="text-sm font-semibold text-slate-100">场景分布 (Scenario Breakdown)</h3>
+            <p class="text-xs text-slate-400 mt-0.5 mb-3">随左侧选中日期区间实时联动</p>
             <div class="h-52 w-full">
               <canvas id="lfScenarioChart" role="img" aria-label="场景分布"></canvas>
             </div>
-            <ul id="lf-scenario-legend" class="mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5 text-xs"></ul>
+            <ul id="lf-scenario-legend" class="mt-4 pt-3 border-t border-[#232938] space-y-2 text-xs text-slate-300"></ul>
           </div>
         </div>
       </div>
 
-      <!-- ===== LF TAB 2: TRACES ===== -->
-      <div id="lftab-traces" class="hidden max-w-7xl mx-auto space-y-4">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <button onclick="loadLfTraces()" class="p-2 rounded border border-zinc-500/30">刷新追踪</button>
-          <button id="studio-trace-more" onclick="loadLfTraces(true)" class="hidden p-2 rounded border border-zinc-500/30">加载更多</button>
-          <form onsubmit="event.preventDefault(); openLfDrawer(this.elements.traceId.value)" class="flex gap-2">
-            <input name="traceId" aria-label="Trace ID" placeholder="Trace ID" required class="p-2 rounded dark:bg-zinc-900 border border-zinc-500/30" />
-            <button class="p-2 rounded border border-zinc-500/30">查看</button>
-          </form>
-        </div>
-        <form id="studio-trace-filters" class="studio-form studio-eval-controls text-xs">
-          <label>接口
-            <select id="studio-trace-name">
-              <option value="">全部</option><option value="chat">完整问答</option><option value="chat-stream">流式问答</option>
-              <option value="report-generate">报告生成</option><option value="report-refine">报告修改</option>
+      <!-- ===== LF TAB 2: TRACES (High-Contrast Radar + Clean 2-Row Filter) ===== -->
+      <div id="lftab-traces" class="hidden lf-container space-y-4">
+        <!-- Row 1: 4 Clickable Anomaly Radar Cards + Source Switcher -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <button type="button" id="radar-btn-all" onclick="setTraceQuick('all')" class="lf-radar-btn is-active">
+            <span class="text-xs text-slate-400">当前来源追踪总数</span>
+            <strong id="trace-count" class="radar-num text-slate-100">0</strong>
+          </button>
+          <button type="button" id="radar-btn-error" onclick="setTraceQuick('error')" class="lf-radar-btn">
+            <span class="text-xs text-rose-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>异常 / 报错</span>
+            <strong id="trace-errors" class="radar-num text-rose-400">0</strong>
+          </button>
+          <button type="button" id="radar-btn-slow" onclick="setTraceQuick('slow')" class="lf-radar-btn">
+            <span class="text-xs text-amber-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>慢请求 (&gt;15s)</span>
+            <strong id="trace-slow" class="radar-num text-amber-400">0</strong>
+          </button>
+          <button type="button" id="radar-btn-update" onclick="setTraceQuick('update')" class="lf-radar-btn">
+            <span class="text-xs text-indigo-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>触发报告更新</span>
+            <strong id="trace-updates" class="radar-num text-indigo-300">0</strong>
+          </button>
+          <div class="lf-card p-3.5 flex flex-col justify-between gap-2 col-span-2 lg:col-span-1">
+            <label for="studio-trace-source" class="text-xs font-semibold text-slate-300">追踪来源筛选</label>
+            <select id="studio-trace-source" onchange="renderLfTracesTable()" class="lf-select w-full">
+              <option value="all">全部来源</option>
+              <option value="user">用户操作</option>
+              <option value="evaluation">评测调用</option>
+              <option value="historical">历史记录</option>
             </select>
-          </label>
-          <label>会话 ID <input id="studio-trace-session" type="text" /></label>
-          <label>开始时间 <input id="studio-trace-from" type="datetime-local" /></label>
-          <label>结束时间 <input id="studio-trace-to" type="datetime-local" /></label>
-          <button class="rounded-lg p-2 border border-zinc-500/30">查询追踪</button>
-        </form>
-        <div class="studio-eval-controls studio-form text-xs">
-<button onclick="setTraceQuick('all')">当前来源 <strong id="trace-count">0</strong></button><button onclick="setTraceQuick('error')">异常 <strong id="trace-errors">0</strong></button><button onclick="setTraceQuick('slow')">慢请求 &gt;15s <strong id="trace-slow">0</strong></button><button onclick="setTraceQuick('update')">报告更新 <strong id="trace-updates">0</strong></button>
-<label>来源<select id="studio-trace-source" onchange="renderLfTracesTable()"><option value="all">全部</option><option value="user">用户操作</option><option value="evaluation">评测调用</option><option value="historical">历史记录</option></select></label></div><p id="studio-trace-status" role="status" class="text-xs text-zinc-500"></p>
-        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-          <div class="relative flex-1 max-w-md">
-            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="lf-search" type="text" oninput="renderLfTracesTable()" placeholder="搜索 Trace 名称、Session ID、Report ID..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <select id="lf-filter-entry" onchange="renderLfTracesTable()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800 font-mono cursor-pointer">
-              <option value="all">全部入口</option>
-              <option value="chat_api">chat_api</option>
-              <option value="report_api">report_api</option>
-            </select>
-            <button id="lf-btn-has-report" onclick="toggleLfQuickFilter('hasReport')" class="px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111116] hover:border-indigo-500/50 transition cursor-pointer font-mono">
-              已挂载报告
-            </button>
-            <button id="lf-btn-updated-report" onclick="toggleLfQuickFilter('updatedReport')" class="px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111116] hover:border-amber-500/50 transition cursor-pointer font-mono">
-              触发 update_report
-            </button>
           </div>
         </div>
 
-        <div class="rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90 overflow-hidden">
+        <!-- Row 2: Unified Single-Row Toolbar + Collapsible Advanced Server Query -->
+        <div class="lf-card p-3.5 space-y-3">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="flex flex-1 flex-wrap items-center gap-2.5">
+              <div class="relative flex-1 min-w-[240px]">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="lf-search" type="text" oninput="renderLfTracesTable()" placeholder="搜索输入内容、Trace 名称、Session ID、Report ID…" class="lf-input w-full pl-9" style="padding-left:2.25rem !important;" />
+              </div>
+              <select id="lf-filter-entry" onchange="renderLfTracesTable()" class="lf-select">
+                <option value="all">全部入口</option>
+                <option value="chat_api">chat_api (对话)</option>
+                <option value="report_api">report_api (报告)</option>
+              </select>
+              <button id="lf-btn-has-report" type="button" onclick="toggleLfQuickFilter('hasReport')" class="lf-btn">
+                已挂载报告
+              </button>
+              <button id="lf-btn-updated-report" type="button" onclick="toggleLfQuickFilter('updatedReport')" class="lf-btn">
+                触发 update_report
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="document.getElementById('trace-adv-query').classList.toggle('hidden')" class="lf-btn">
+                <i data-lucide="filter" class="w-3.5 h-3.5"></i><span>精确查询 / Trace ID</span>
+              </button>
+              <button type="button" onclick="loadLfTraces()" class="lf-btn lf-btn-primary">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i><span>刷新追踪</span>
+              </button>
+              <button id="studio-trace-more" type="button" onclick="loadLfTraces(true)" class="hidden lf-btn">加载更多</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Advanced Server-Side Query -->
+          <div id="trace-adv-query" class="hidden pt-3 border-t border-[#232938] space-y-3">
+            <div class="flex flex-wrap items-end gap-3">
+              <form id="studio-trace-filters" class="studio-form flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                <label class="text-xs font-semibold text-slate-300">接口类型
+                  <select id="studio-trace-name" class="w-full mt-1">
+                    <option value="">全部接口</option><option value="chat">完整问答 (chat)</option><option value="chat-stream">流式问答 (chat-stream)</option>
+                    <option value="report-generate">报告生成</option><option value="report-refine">报告修改</option>
+                  </select>
+                </label>
+                <label class="text-xs font-semibold text-slate-300">会话 ID
+                  <input id="studio-trace-session" type="text" placeholder="输入 Session ID" class="w-full mt-1" />
+                </label>
+                <label class="text-xs font-semibold text-slate-300">开始时间
+                  <input id="studio-trace-from" type="datetime-local" class="w-full mt-1" />
+                </label>
+                <label class="text-xs font-semibold text-slate-300">结束时间
+                  <input id="studio-trace-to" type="datetime-local" class="w-full mt-1" />
+                </label>
+                <button type="submit" class="lf-btn lf-btn-primary h-[38px]">按条件查询后端</button>
+              </form>
+              <form onsubmit="event.preventDefault(); openLfDrawer(this.elements.traceId.value)" class="flex items-end gap-2">
+                <label class="text-xs font-semibold text-slate-300">直达 Trace ID
+                  <input name="traceId" type="text" aria-label="Trace ID" placeholder="32 位 Trace ID" required class="lf-input block w-52 mt-1 font-mono" />
+                </label>
+                <button type="submit" class="lf-btn h-[38px]">打开详情</button>
+              </form>
+            </div>
+          </div>
+
+          <p id="studio-trace-status" role="status" class="text-xs text-slate-400"></p>
+        </div>
+
+        <!-- Traces Table -->
+        <div class="lf-card overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
-<thead><tr class="text-xs text-zinc-500"><th>状态与耗时</th><th>入口与工具</th><th>输入摘要与 ID</th><th>时间</th><th>操作</th></tr></thead>
-              <tbody id="lf-traces-tbody" class="divide-y divide-zinc-100 dark:divide-zinc-800/70 text-xs"></tbody>
+              <thead>
+                <tr class="border-b border-[#232938] bg-[#0d1119] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <th class="py-3 px-4 w-44">状态与耗时</th>
+                  <th class="py-3 px-4 w-56">入口与触发工具</th>
+                  <th class="py-3 px-4">输入摘要与会话 ID</th>
+                  <th class="py-3 px-4 w-44">时间</th>
+                  <th class="py-3 px-4 w-40 text-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="lf-traces-tbody" class="divide-y divide-[#232938]/70 text-xs"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- ===== LF TAB 3: DATASETS & EXPERIMENTS (重点模块) ===== -->
-      <div id="lftab-experiments" class="max-w-[1440px] mx-auto space-y-5">    <!-- 视图切换胶囊 (2 个清晰视图) -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="inline-flex p-1 rounded-xl bg-[#131720] border border-[#232938] self-start">
-        <button id="tab-btn-eval" onclick="switchExperimentView('eval')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition cursor-pointer flex items-center gap-2">
-          <span>📊 评测对比与运行</span>
-        </button>
-        <button id="tab-btn-dataset" onclick="switchExperimentView('dataset')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 transition cursor-pointer flex items-center gap-2">
-          <span>📚 题库管理 (数据集)</span>
-        </button>
-      </div>
-      <div class="text-xs text-slate-400 flex items-center gap-2">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
-        <span>流程引导：<strong>选考卷</strong> → <strong>跑评测</strong> → <strong>看涨跌与退化题</strong> → <strong>点进详情改 Prompt/RAG</strong></span>
-      </div>
-    </div>
+      <!-- ===== LF TAB 3: DATASETS & EXPERIMENTS (Full-Width Redesigned) ===== -->
+      <div id="lftab-experiments" class="lf-container space-y-5">
+        <!-- 视图切换胶囊 (2 个高对比度清晰视图) -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="inline-flex p-1.5 rounded-xl bg-[#131720] border border-[#263044] self-start gap-1">
+            <button id="tab-btn-eval" type="button" onclick="switchExperimentView('eval')" class="exp-seg-btn is-active" aria-pressed="true">
+              <span>📊 评测对比与运行</span>
+            </button>
+            <button id="tab-btn-dataset" type="button" onclick="switchExperimentView('dataset')" class="exp-seg-btn" aria-pressed="false">
+              <span>📚 题库管理 (数据集)</span>
+            </button>
+          </div>
+          <div class="text-xs text-slate-400 flex items-center gap-2 bg-[#131720] border border-[#232938] px-3.5 py-2 rounded-xl">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+            <span>标准闭环：<strong class="text-slate-200">1. 选考卷</strong> → <strong class="text-slate-200">2. 跑评测</strong> → <strong class="text-slate-200">3. 看涨跌与退化题</strong> → <strong class="text-slate-200">4. 点进对比抽屉排错</strong></span>
+          </div>
+        </div>
 
-    <!-- ====================================================================== -->
-    <!-- VIEW 1: 📊 评测对比与运行                                              -->
-    <!-- ====================================================================== -->
-    <div id="view-eval" class="space-y-5">
+        <!-- ====================================================================== -->
+        <!-- VIEW 1: 📊 评测对比与运行                                              -->
+        <!-- ====================================================================== -->
+        <div id="view-eval" class="space-y-5">
 
-      <!-- 1. 顶部操作卡 ("发起评测") -->
-      <section class="rounded-2xl bg-[#131720] border border-[#232938] overflow-hidden">
-        <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <!-- 选择数据集 -->
-          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <!-- 1. 顶部操作卡 ("发起新一轮评测") -->
+          <section class="lf-card overflow-hidden">
+            <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#232938]/80">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <label for="eval-dataset-select" class="text-sm font-bold text-slate-100 shrink-0">选择考卷 (数据集)</label>
+                <select id="eval-dataset-select" onchange="onDatasetChange(this.value)" class="lf-select min-w-[260px] font-medium">
+                  <option value="traces">追踪回归集</option>
+                  <option value="canvas">报告对话与修改</option>
+                  <option value="report_compare">报告生成：单 / 多 Agent 对比</option>
+                  <option value="default">默认评测集</option>
+                  <option value="jsonl">JSONL 回归集</option>
+                  <option value="refine">报告修改评测</option>
+                  <option value="retrieval">四路检索对比</option>
+                </select>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="btn-toggle-advanced" type="button" onclick="toggleExperimentAdvanced()" class="lf-btn">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-400"></i>
+                  <span>高级运行选项 (局部抽测 / 重跑失败 / 重判旧答案)</span>
+                  <i id="advanced-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+                </button>
+
+                <button id="btn-run-pipeline" type="button" class="lf-btn lf-btn-primary px-5 py-2 text-sm">
+                  <span id="run-btn-icon">▶</span>
+                  <span id="run-btn-text">开始新一轮评测</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Aligned Run Name & Change Notes -->
+            <div class="studio-form px-5 py-4 bg-[#0e121a]/60">
+              <div class="eval-meta-grid">
+                <div>
+                  <label for="studio-run-name" class="eval-field-label">
+                    运行名称 <span class="eval-field-hint">可选 · 方便在版本对照中识别</span>
+                  </label>
+                  <input id="studio-run-name" type="text" maxlength="120" placeholder="例如：v2.4 优化复检提示词回归" />
+                </div>
+                <div>
+                  <label for="studio-run-notes" class="eval-field-label">
+                    本轮修改说明 <span class="eval-field-hint">可选 · 随本次实验保存，便于回溯改了什么</span>
+                  </label>
+                  <textarea id="studio-run-notes" rows="1" maxlength="2000" placeholder="例如：收紧 update_report 触发边界；调整 RRF 编号加权权重"></textarea>
+                </div>
+              </div>
+              <label id="studio-report-judge-option" hidden class="mt-3 inline-flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-2 rounded-lg cursor-pointer">
+                <input id="studio-report-judge" type="checkbox" />
+                <span>对比后追加 LLM 盲评（事实忠实度、专业度、逻辑性及胜负；每题两份报告加一次盲评）</span>
+              </label>
+            </div>
+
+            <!-- 后端评测任务进度 -->
+            <div id="eval-pipeline-progress" class="hidden px-5 pb-4 space-y-2">
+              <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 text-xs text-indigo-200">
+                  <span id="eval-pipeline-spinner" hidden class="w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin"></span>
+                  <span id="eval-pipeline-status">正在执行评测…</span>
+                </div>
+                <span class="text-xs font-mono font-bold text-indigo-300" id="eval-pipeline-pct">0%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-indigo-500/20 overflow-hidden"><div id="eval-pipeline-bar" class="h-full bg-indigo-500 transition-all" style="width:0%"></div></div>
+            </div>
+
+            <!-- 折叠的高级运行选项抽屉 (重构：清晰 3 栏 + 局部抽测独立卡片列表 + 搜索) -->
+            <div id="studio-eval-operations" class="hidden border-t border-[#232938] bg-[#0b0e14] p-5">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- 选项 A: 局部抽测 (占 6 列，给题目充分阅读空间) -->
+                <div class="lg:col-span-6 lf-card p-4 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="text-xs font-bold text-slate-100 flex items-center gap-1.5">
+                        <i data-lucide="check-square" class="w-4 h-4 text-indigo-400"></i>
+                        <span>局部抽测 (按题勾选运行)</span>
+                      </h4>
+                      <div class="flex items-center gap-2">
+                        <span id="studio-eval-case-count" role="status" class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">读取中…</span>
+                        <button type="button" onclick="selectExperimentCases()" class="lf-btn py-1 px-2 text-[11px]">全选 / 反选</button>
+                      </div>
+                    </div>
+                    <input id="eval-case-search" type="text" oninput="filterEvalCaseList(this.value)" placeholder="按题目编号或场景关键词筛选…" class="lf-input w-full py-1.5 text-xs" />
+                    <button id="studio-eval-all" class="hidden" type="button">全选</button>
+                    <button id="studio-eval-none" class="hidden" type="button">清空选择</button>
+                    <div id="studio-eval-cases"></div>
+                  </div>
+                  <button id="studio-eval-run-selected" type="button" onclick="runStudioEvaluation()" class="lf-btn lf-btn-primary w-full py-2">
+                    仅运行勾选的题目
+                  </button>
+                </div>
+
+                <!-- 选项 B: 仅重跑失败题 (占 3 列) -->
+                <div class="lg:col-span-3 lf-card p-4 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold text-slate-100 flex items-center gap-1.5">
+                      <i data-lucide="rotate-cw" class="w-4 h-4 text-rose-400"></i>
+                      <span>仅重跑失败题</span>
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">只重新调用 Agent 跑上次未通过或报错的题目，跳过已通过的题，节省时间与 Token。</p>
+                    <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-300">
+                      当前版本待修复题目：<strong id="adv-fail-count" class="font-mono text-base text-rose-200 ml-1">0</strong> 道
+                    </div>
+                  </div>
+                  <button id="studio-eval-retry" type="button" class="lf-btn w-full py-2 border-rose-500/40 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25">
+                    重跑 <span id="adv-fail-btn-num" class="font-mono">0</span> 道失败题
+                  </button>
+                </div>
+
+                <!-- 选项 C: 用新标准重判旧答案 (占 3 列) -->
+                <div class="lg:col-span-3 lf-card p-4 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold text-slate-100 flex items-center gap-1.5">
+                      <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i>
+                      <span>用新标准重判旧答案</span>
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">不重新调用大模型，直接拿历史回答重新执行最新断言，用于快速验证新评判规则。</p>
+                    <div>
+                      <label for="studio-eval-source" class="text-[11px] font-semibold text-slate-300 block mb-1">选择历史答案来源</label>
+                      <select id="studio-eval-source" class="lf-select w-full text-xs font-mono"></select>
+                    </div>
+                    <div class="space-y-1.5 pt-1 text-xs text-slate-300">
+                      <label class="flex items-center gap-2 cursor-pointer"><input id="studio-eval-current" type="checkbox" checked /><span>使用当前题库最新断言</span></label>
+                      <label class="flex items-center gap-2 cursor-pointer"><input id="studio-eval-selected" type="checkbox" /><span>只重判左侧勾选题目</span></label>
+                    </div>
+                  </div>
+                  <button id="studio-eval-replay" type="button" class="lf-btn w-full py-2 border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25">
+                    重新判定历史答案
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. 版本对照头 (融合运行说明 + 一键对调) -->
+          <section class="lf-card overflow-hidden">
+            <div class="p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <div class="flex flex-col md:flex-row md:items-center gap-3 flex-1 min-w-0">
+                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider shrink-0">版本对照</span>
+
+                <!-- 本次结果 -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0e14] border border-indigo-500/50 flex-1 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 shrink-0">本次</span>
+                  <select id="studio-run-select" onchange="openEvaluationRun(this.value)" class="bg-transparent text-xs font-medium text-slate-100 focus:outline-none cursor-pointer flex-1 min-w-0"></select>
+                </div>
+
+                <!-- Swap Button -->
+                <button id="studio-swap-runs" type="button" onclick="swapEvaluationRuns()" title="对调本次与基准版本" class="lf-btn px-2.5 py-1.5 shrink-0 self-center">
+                  <span>⇄</span>
+                </button>
+
+                <!-- 对比基准 -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0e14] border border-[#334155] flex-1 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700/70 text-slate-300 shrink-0">基准</span>
+                  <select id="studio-eval-baseline" class="bg-transparent text-xs font-medium text-slate-200 focus:outline-none cursor-pointer flex-1 min-w-0"></select>
+                </div>
+              </div>
+
+              <!-- 自动对齐提示胶囊 -->
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-400 shrink-0 self-start xl:self-auto">
+                <span>✓</span>
+                <span id="align-hint-text">选择历史结果后对齐用例</span>
+              </div>
+            </div>
+
+            <!-- Integrated Run Description Bar -->
+            <details class="border-t border-[#232938] bg-[#0d1119]/80">
+              <summary class="px-4 py-2.5 text-xs font-medium text-slate-400 hover:text-slate-200 cursor-pointer flex items-center justify-between select-none">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-400"></i>
+                  <span>展开查看本次 &amp; 基准的修改说明、用例范围与代码快照对照</span>
+                </span>
+                <span class="text-[11px] font-mono text-slate-500">点击展开/收起</span>
+              </summary>
+              <div id="studio-run-description" class="px-4 pb-3.5 pt-1 text-xs text-slate-300 grid grid-cols-1 md:grid-cols-2 gap-3" aria-live="polite"></div>
+            </details>
+          </section>
+
+          <section id="studio-report-comparison" hidden class="lf-card p-4 text-xs text-slate-300"></section>
+
+          <!-- 3. 4 张 KPI 对比卡片 -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="lf-card p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>综合通过率</span>
+                <i data-lucide="target" class="w-4 h-4 text-indigo-400"></i>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="kpi-pass-rate" class="text-2xl font-bold font-mono text-slate-100">—</span>
+                <span id="kpi-pass-fraction" class="text-xs font-mono text-slate-400"></span>
+              </div>
+              <div class="space-y-1">
+                <span id="kpi-pass-diff" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-emerald-500/15 text-emerald-400">—</span>
+                <p id="kpi-auto-pass" class="text-xs text-slate-200"></p>
+                <p id="kpi-review-coverage" class="text-[11px] text-slate-400"></p>
+              </div>
+            </div>
+
+            <div class="lf-card p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>防误触发准确率</span>
+                <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="kpi-trigger-rate" class="text-2xl font-bold font-mono text-slate-100">—</span>
+                <span class="text-xs text-slate-500 font-mono">update_report</span>
+              </div>
+              <div>
+                <span id="kpi-trigger-diff" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-emerald-500/15 text-emerald-400">—</span>
+              </div>
+            </div>
+
+            <div class="lf-card p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>平均事实忠实度 (Grounding)</span>
+                <i data-lucide="shield-check" class="w-4 h-4 text-sky-400"></i>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="kpi-grounding" class="text-2xl font-bold font-mono text-slate-100">未自动评测</span>
+              </div>
+              <div>
+                <span id="kpi-grounding-diff" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-sky-500/15 text-sky-300">人工标准见用例详情</span>
+              </div>
+            </div>
+
+            <div class="lf-card p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>逐题变化概览 (点击筛选)</span>
+                <i data-lucide="git-compare" class="w-4 h-4 text-amber-400"></i>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" onclick="setExperimentFilter('improved')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition cursor-pointer">
+                  🟢 修复转绿 <strong id="kpi-cnt-improved" class="font-mono ml-1">—</strong>
+                </button>
+                <button type="button" onclick="setExperimentFilter('regressed')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/35 hover:bg-rose-500/25 transition cursor-pointer">
+                  🔴 退化变红 <strong id="kpi-cnt-regressed" class="font-mono ml-1">—</strong>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. 逐题判卷明细表 -->
+          <section class="lf-card overflow-hidden">
+            <div class="p-4 border-b border-[#232938] flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h3 class="text-sm font-bold text-slate-100">逐题判卷明细</h3>
+                <span class="text-xs text-slate-400">点击任意题目展开「基准 vs 本次」断言、失败原因、人工复核与回答双栏对比</span>
+              </div>
+              <div id="case-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#232938] bg-[#0d1119] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-4">题目编号 &amp; 场景名称</th>
+                    <th class="py-3 px-4 w-28">基准结果</th>
+                    <th class="py-3 px-4 w-28">本次结果</th>
+                    <th class="py-3 px-4 w-32">变化趋势</th>
+                    <th class="py-3 px-4">核心断言指标</th>
+                    <th class="py-3 px-4 w-32 text-right">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="eval-cases-tbody" class="divide-y divide-[#232938]/70 text-xs"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- VIEW 2: 📚 题库管理 (数据集)                                           -->
+        <!-- ====================================================================== -->
+        <div id="view-dataset" class="hidden space-y-4">
+          <section class="lf-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 id="experiment-dataset-title" class="text-sm font-bold text-slate-100">追踪回归集</h2>
+                <select id="experiment-dataset-select" aria-label="题库数据集" onchange="selectExperimentDataset(this.value)" class="lf-select text-xs py-1"></select>
+              </div>
+              <p class="text-xs text-slate-400">管理追踪收录和手动新增的回归用例，确认预期断言标准后设为「已启用」。</p>
+            </div>
             <div class="flex items-center gap-2">
-              <span class="text-sm font-semibold text-slate-100">选择考卷 (数据集)</span>
-            </div>
-            <select id="eval-dataset-select" onchange="onDatasetChange(this.value)" class="px-3.5 py-2 rounded-xl bg-[#0b0e14] border border-[#232938] text-sm font-medium text-slate-100 focus:outline-none focus:border-indigo-500 cursor-pointer min-w-[240px]">
-              <option value="traces">追踪回归集</option><option value="canvas">报告对话与修改</option><option value="report_compare">报告生成：单 / 多 Agent 对比</option>
-              <option value="default">默认评测集</option>
-              <option value="jsonl">JSONL 回归集</option>
-              <option value="refine">报告修改评测</option>
-              <option value="retrieval">四路检索对比</option>
-            </select>
-          </div>
-
-          <!-- 右侧：主按钮 + 高级选项开关 -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button id="btn-toggle-advanced" onclick="toggleExperimentAdvanced()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#0b0e14] border border-[#232938] text-slate-300 hover:border-slate-600 hover:text-white transition cursor-pointer flex items-center gap-1.5">
-              <span>⚙ 高级运行选项 (重跑失败 / 用新标准重判)</span>
-              <i id="advanced-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
-            </button>
-
-            <button id="btn-run-pipeline"  class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white shadow-lg shadow-indigo-600/20 transition cursor-pointer flex items-center gap-2">
-              <span id="run-btn-icon">▶</span>
-              <span id="run-btn-text">开始新一轮评测</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="studio-form px-5 pb-4 grid gap-3 sm:grid-cols-2 text-xs text-slate-300">
-          <label>运行名称（可选）<input id="studio-run-name" type="text" maxlength="120" class="w-full mt-1" placeholder="例如：优化复检提示词后的回归" /></label>
-          <label>本轮修改说明（可选）<textarea id="studio-run-notes" rows="2" maxlength="2000" class="w-full mt-1" placeholder="例如：调整报告标题格式；修改 bc-001 断言。说明将随本次运行保存。"></textarea></label>
-          <label id="studio-report-judge-option" hidden><input id="studio-report-judge" type="checkbox" />对比后追加 LLM 盲评（事实忠实度、专业度、逻辑性及胜负；每题两份报告加一次盲评，额外调用模型）</label>
-        </div>
-        <!-- 后端评测任务进度 (默认隐藏) -->
-        <div id="eval-pipeline-progress" class="hidden px-5 pb-4">
-          <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5 text-xs text-indigo-200">
-              <span id="eval-pipeline-spinner" hidden class="w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin"></span>
-              <span id="eval-pipeline-status">正在执行评测…</span>
-            </div>
-            <span class="text-xs font-mono text-indigo-300" id="eval-pipeline-pct">0%</span>
-          </div>
-          <div class="h-1.5 rounded-full bg-indigo-500/20 overflow-hidden"><div id="eval-pipeline-bar" class="h-full bg-indigo-500" style="width:0%"></div></div>
-        </div>
-
-        <!-- 折叠的高级运行选项抽屉 (默认关闭，不打扰主流程) -->
-        <div id="studio-eval-operations" class="hidden border-t border-[#232938] bg-[#0b0e14]/70 p-4 sm:p-5">
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <!-- 选项 A: 局部抽测 -->
-            <div class="p-4 rounded-xl bg-[#131720] border border-[#232938] flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between">
-                  <h4 class="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
-                    <i data-lucide="check-square" class="w-3.5 h-3.5 text-indigo-400"></i>
-                    <span>局部抽测 (用例选择)</span>
-                  </h4>
-                  <button onclick="selectExperimentCases()" class="text-[11px] text-indigo-400 hover:text-indigo-300 cursor-pointer">全选 / 反选</button>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-1">只勾选想验证的几道题单独跑，快速调试 Prompt。</p>
-                <p id="studio-eval-case-count" role="status"></p><button id="studio-eval-all" class="hidden" type="button">全选</button><button id="studio-eval-none" class="hidden" type="button">清空选择</button><div id="studio-eval-cases" class="mt-3 space-y-1.5 max-h-28 overflow-y-auto pr-1"></div>
-              </div>
-              <button onclick="runStudioEvaluation()" class="w-full py-1.5 rounded-lg text-xs font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition cursor-pointer">
-                仅运行勾选的题目
+              <button type="button" onclick="exportTraceSamples()" class="lf-btn">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>导出 JSONL</span>
+              </button>
+              <button type="button" onclick="newExperimentCase()" class="lf-btn lf-btn-primary">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>新增题目</span>
               </button>
             </div>
+          </section>
 
-            <!-- 选项 B: 仅重跑失败题 -->
-            <div class="p-4 rounded-xl bg-[#131720] border border-[#232938] flex flex-col justify-between space-y-3">
-              <div>
-                <h4 class="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
-                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-rose-400"></i>
-                  <span>仅重跑失败题</span>
-                </h4>
-                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">只重新调用 Agent 跑上次未通过或报错的题目，跳过已通过的题，省时省 Token。</p>
-                <div class="mt-3 p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-300">
-                  当前版本有 <strong id="adv-fail-count" class="font-mono">1</strong> 道未通过题：<span class="font-mono"></span>
-                </div>
-              </div>
-              <button id="studio-eval-retry" class="w-full py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition cursor-pointer">
-                重跑 <span id="adv-fail-btn-num">1</span> 道失败题
-              </button>
+          <section class="lf-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#232938] bg-[#0d1119] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-4 w-28">启用状态</th>
+                    <th class="py-3 px-4 w-72">题目编号 &amp; 场景</th>
+                    <th class="py-3 px-4">期望断言标准 (Assertions)</th>
+                    <th class="py-3 px-4 w-56 text-right">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="dataset-cases-tbody" class="divide-y divide-[#232938]/70 text-xs"></tbody>
+              </table>
             </div>
-
-            <!-- 选项 C: 用新标准重判旧答案 -->
-            <div class="p-4 rounded-xl bg-[#131720] border border-[#232938] flex flex-col justify-between space-y-3">
-              <div>
-                <h4 class="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
-                  <i data-lucide="scale" class="w-3.5 h-3.5 text-amber-400"></i>
-                  <span>用新标准重判旧答案 (原离线回放)</span>
-                </h4>
-                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">使用历史回答重新执行断言；已提交人工结论参与判定，其余文字标准仅作参考。</p>
-                <div class="mt-3">
-                  <select id="studio-eval-source" class="w-full px-2.5 py-1.5 rounded-lg bg-[#0b0e14] border border-[#232938] text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500">
-                    <option value="v2.3">来源：v2.3 优化Prompt与RRF权重</option>
-                    <option value="v2.2">来源：v2.2 线上基线版</option>
-                  </select>
-                </div>
-              </div>
-              <label class="text-xs"><input id="studio-eval-current" type="checkbox" checked />使用当前断言</label><label class="text-xs"><input id="studio-eval-selected" type="checkbox" />只重判勾选题目</label><button id="studio-eval-replay" class="w-full py-1.5 rounded-lg text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition cursor-pointer">
-                重新判定历史答案
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. 版本对照头 ("版本对照 · 自动锁定同题库") -->
-      <section class="p-4 rounded-2xl bg-[#131720] border border-[#232938] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">版本对照</span>
-
-          <!-- 本次结果 -->
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0e14] border border-indigo-500/40">
-            <span class="text-[11px] font-semibold text-indigo-400 shrink-0">本次结果</span>
-            <select id="studio-run-select" onchange="openEvaluationRun(this.value)" class="bg-transparent text-xs font-medium text-slate-100 focus:outline-none cursor-pointer pr-1"></select>
-          </div>
-
-          <!-- VS Badge -->
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold font-mono bg-[#232938] text-slate-300">VS</span>
-
-          <!-- 对比基准 -->
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0e14] border border-[#232938]">
-            <span class="text-[11px] font-medium text-slate-400 shrink-0">对比基准</span>
-            <select id="studio-eval-baseline"  class="bg-transparent text-xs font-medium text-slate-300 focus:outline-none cursor-pointer pr-1"></select>
-          </div>
+          </section>
         </div>
 
-        <!-- 自动对齐提示胶囊 -->
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-400 self-start xl:self-auto">
-          <span>✓</span>
-          <span id="align-hint-text">选择历史结果后对齐用例</span>
-        </div>
-      </section>
+        <p id="studio-eval-status" role="status" class="text-xs text-slate-400"></p>
+        <ul id="studio-eval-job-items" class="hidden"></ul>
+        <div id="studio-eval-comparison" hidden><select id="studio-eval-result-filter"><option value="">全部</option></select></div>
+        <div id="studio-eval-details" hidden></div>
+        <div id="studio-samples-list" hidden></div>
+        <div id="eval-panel-rag" class="hidden lf-card p-4 space-y-3"><h3 class="text-sm font-bold text-slate-100">四路检索结果</h3><div id="evalRagChart"></div><table class="w-full text-xs"><thead><tr></tr></thead><tbody id="eval-rag-tbody"></tbody></table></div>
+      </div>
 
-      <div id="studio-run-description" class="p-4 rounded-xl bg-[#131720] border border-[#232938] text-xs text-slate-300" aria-live="polite"></div>
-      <section id="studio-report-comparison" hidden class="p-4 rounded-xl bg-[#131720] border border-[#232938] text-xs text-slate-300"></section>
-      <!-- 3. 4 张 KPI 对比卡片 -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <!-- Card 1: 综合通过率 -->
-        <div class="p-4 rounded-2xl bg-[#131720] border border-[#232938] space-y-2">
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span>综合通过率</span>
-            <i data-lucide="target" class="w-4 h-4 text-indigo-400"></i>
-          </div>
-          <div class="flex items-baseline gap-2">
-            <span id="kpi-pass-rate" class="text-2xl font-bold font-mono text-slate-100">—</span>
-            <span id="kpi-pass-fraction" class="text-xs font-mono text-slate-400"></span>
-          </div>
+      <!-- ===== LF TAB 4: PROMPTS & TOOLS (Multi-Version Center + Tool Registry) ===== -->
+      <div id="lftab-prompts" class="hidden lf-container space-y-4">
+        <!-- Top Purpose Banner -->
+        <div class="lf-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <span id="kpi-pass-diff" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-emerald-500/15 text-emerald-400">—</span>
-            <p id="kpi-auto-pass" class="text-xs text-slate-200"></p>
-            <p id="kpi-review-coverage" class="text-xs text-slate-400"></p>
+            <h2 class="text-sm font-bold text-slate-100">提示词版本中心与工具契约库</h2>
+            <p id="prompt-history-note" class="text-xs text-slate-400 mt-0.5">正在读取实际运行配置与历史快照…</p>
           </div>
-        </div>
-
-        <!-- Card 2: 防误触发准确率 -->
-        <div class="p-4 rounded-2xl bg-[#131720] border border-[#232938] space-y-2">
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span>防误触发准确率</span>
-            <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
-          </div>
-          <div class="flex items-baseline gap-2">
-            <span id="kpi-trigger-rate" class="text-2xl font-bold font-mono text-slate-100">—</span>
-            <span class="text-xs text-slate-500">update_report</span>
-          </div>
-          <div>
-            <span id="kpi-trigger-diff" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-emerald-500/15 text-emerald-400">—</span>
-          </div>
-        </div>
-
-        <!-- Card 3: 平均事实忠实度 -->
-        <div class="p-4 rounded-2xl bg-[#131720] border border-[#232938] space-y-2">
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span>平均事实忠实度 (Grounding)</span>
-            <i data-lucide="shield-check" class="w-4 h-4 text-sky-400"></i>
-          </div>
-          <div class="flex items-baseline gap-2">
-            <span id="kpi-grounding" class="text-2xl font-bold font-mono text-slate-100">未自动评测</span>
-          </div>
-          <div>
-            <span id="kpi-grounding-diff" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-emerald-500/15 text-emerald-400">人工标准见用例详情</span>
-          </div>
-        </div>
-
-        <!-- Card 4: 逐题变化概览 -->
-        <div class="p-4 rounded-2xl bg-[#131720] border border-[#232938] space-y-2.5">
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span>逐题变化概览 (点击筛选)</span>
-            <i data-lucide="git-compare" class="w-4 h-4 text-amber-400"></i>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <button onclick="setExperimentFilter('improved')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition cursor-pointer">
-              🟢 修复转绿 <strong id="kpi-cnt-improved" class="font-mono ml-0.5">—</strong>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="loadAgentDefinition()" class="lf-btn">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i><span>刷新运行配置</span>
             </button>
-            <button onclick="setExperimentFilter('regressed')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition cursor-pointer">
-              🔴 退化变红 <strong id="kpi-cnt-regressed" class="font-mono ml-0.5">—</strong>
+            <button type="button" onclick="switchLfTab('experiments')" class="lf-btn lf-btn-primary">
+              <span>前往评测台验证当前版本 →</span>
             </button>
           </div>
         </div>
-      </section>
 
-      <!-- 4. 逐题判卷明细表 -->
-      <section class="rounded-2xl bg-[#131720] border border-[#232938] overflow-hidden">
-        <!-- 表格头部 & 快捷筛选胶囊 -->
-        <div class="p-4 border-b border-[#232938] flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <h3 class="text-sm font-semibold text-slate-100">逐题判卷明细</h3>
-            <span class="text-xs text-slate-500">点击任意题目展开基准 vs 本次回答对比</span>
-          </div>
-
-          <div id="case-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
-
-        <!-- 表格主体 -->
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-[#232938] bg-[#0b0e14]/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                <th class="py-3 px-4">题目编号 &amp; 场景名称</th>
-                <th class="py-3 px-4 w-28">基准结果</th>
-                <th class="py-3 px-4 w-28">本次结果</th>
-                <th class="py-3 px-4 w-32">变化趋势</th>
-                <th class="py-3 px-4 w-64">核心指标</th>
-                <th class="py-3 px-4 w-36 text-right">操作</th>
-              </tr>
-            </thead>
-            <tbody id="eval-cases-tbody" class="divide-y divide-[#232938]/70 text-xs"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-
-    <!-- ====================================================================== -->
-    <!-- VIEW 2: 📚 题库管理 (数据集)                                           -->
-    <!-- ====================================================================== -->
-    <div id="view-dataset" class="hidden space-y-4">
-      <section class="p-4 rounded-2xl bg-[#131720] border border-[#232938] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 id="experiment-dataset-title" class="text-sm font-semibold text-slate-100">追踪回归集</h2>
-          <select id="experiment-dataset-select" aria-label="题库数据集" onchange="selectExperimentDataset(this.value)" class="bg-transparent text-xs text-slate-300 mt-2"></select>
-          <p class="text-xs text-slate-400 mt-0.5">管理追踪收录和手动新增的回归用例，确认预期后启用。</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportTraceSamples()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#0b0e14] border border-[#232938] text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>导出 JSONL</span>
-          </button>
-          <button onclick="newExperimentCase()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>新增题目</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="rounded-2xl bg-[#131720] border border-[#232938] overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-[#232938] bg-[#0b0e14]/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                <th class="py-3 px-4 w-24">状态</th>
-                <th class="py-3 px-4">题目编号 &amp; 场景</th>
-                <th class="py-3 px-4">期望断言标准 (Assertions)</th>
-                <th class="py-3 px-4 w-48 text-right">操作</th>
-              </tr>
-            </thead>
-            <tbody id="dataset-cases-tbody" class="divide-y divide-[#232938]/70 text-xs"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-<p id="studio-eval-status" role="status" class="text-xs text-slate-400"></p><ul id="studio-eval-job-items" class="hidden"></ul><div id="studio-eval-comparison" hidden><select id="studio-eval-result-filter"><option value="">全部</option></select></div><div id="studio-eval-details" hidden></div><div id="studio-samples-list" hidden></div><div id="eval-panel-rag" class="hidden"><h3>四路检索结果</h3><div id="evalRagChart"></div><table><thead><tr></tr></thead><tbody id="eval-rag-tbody"></tbody></table></div></div>
-      <!-- ===== LF TAB 4: PROMPTS & TOOLS ===== -->
-      <div id="lftab-prompts" class="hidden max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90 overflow-hidden flex flex-col">
-          <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-semibold font-mono">canvas-chat-system-prompt</h3>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400">运行时动态注入报告正文，不写入 SQLite 对话历史</p>
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <!-- Left: Prompt Navigation Sidebar (3 cols) -->
+          <div class="xl:col-span-3 lf-card p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Agent 提示词列表</span>
+              <span id="prompt-count-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">—</span>
             </div>
+            <div id="prompt-nav-list" class="space-y-1.5"></div>
           </div>
-          <div id="lf-system-prompt-preview" class="p-4 text-xs leading-relaxed whitespace-pre-wrap font-mono text-zinc-700 dark:text-zinc-300 flex-1 bg-zinc-50/50 dark:bg-[#09090b]"></div>
-        </div>
 
-        <div class="rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/90 overflow-hidden flex flex-col">
-          <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-semibold font-mono">Tool Schema: update_report</h3>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400">通过清晰描述边界实现隐式意图识别，防止纯问答误触发</p>
+          <!-- Middle: Prompt Content & Version Diff Viewer (5 cols) -->
+          <div class="xl:col-span-5 lf-card overflow-hidden flex flex-col">
+            <div class="px-4 py-3 border-b border-[#232938] bg-[#0d1119] flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 id="prompt-active-name" class="text-sm font-bold font-mono text-slate-100 truncate">canvas-chat-system-prompt</h3>
+                  <span id="prompt-env-badge" class="px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Production</span>
+                </div>
+                <p id="prompt-active-desc" class="text-xs text-slate-400 mt-0.5">运行时动态注入报告正文，不写入 SQLite 对话历史</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="prompt-version-select" onchange="renderSelectedPrompt()" class="lf-select text-xs py-1 font-mono">
+                  <option value="current">当前线上版 (Production)</option>
+                </select>
+                <button id="btn-prompt-diff" type="button" onclick="togglePromptDiff()" class="lf-btn py-1 px-2.5 text-xs">对比 Diff</button>
+            <button type="button" onclick="copyActivePrompt()" class="lf-btn py-1 px-2.5 text-xs">复制</button>
+              </div>
             </div>
-            <span class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">ReAct Tool</span>
+            <div id="lf-system-prompt-preview" class="p-4 text-xs leading-relaxed whitespace-pre-wrap font-mono text-slate-200 flex-1 bg-[#0b0e14] max-h-[65vh] overflow-y-auto"></div>
           </div>
-          <pre id="lf-tool-schema-preview" class="p-4 text-xs leading-relaxed font-mono text-emerald-700 dark:text-emerald-300 overflow-x-auto flex-1 bg-zinc-50/50 dark:bg-[#09090b]"></pre>
+
+          <!-- Right: Registered Tools Schema (4 cols) -->
+          <div class="xl:col-span-4 lf-card overflow-hidden flex flex-col">
+            <div class="px-4 py-3 border-b border-[#232938] bg-[#0d1119] flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold font-mono text-slate-100">工具契约 (Tools &amp; Agents Schema)</h3>
+                <p class="text-xs text-slate-400 mt-0.5">核对工具触发边界，防止纯问答误触发修改</p>
+              </div>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 shrink-0">Schema</span>
+            </div>
+            <pre id="lf-tool-schema-preview" class="p-4 text-xs leading-relaxed font-mono text-emerald-300 overflow-auto flex-1 bg-[#0b0e14] max-h-[65vh]"></pre>
+          </div>
         </div>
       </div>
     </div>
@@ -896,71 +1006,149 @@
     </div>
   </div>
 
-  <script src="/workbench/assets/studio-samples.js?v=3" defer></script>
-<dialog id="studio-sample-dialog" class="studio-form rounded-xl p-5 dark:bg-zinc-900 dark:text-zinc-100 w-full max-w-3xl">
-<form id="studio-sample-form" class="space-y-3"><h2>收录追踪回归用例</h2><label id="sample-new-input" hidden>新题目输入 JSON<textarea id="sample-input" rows="5" class="w-full"></textarea></label><p id="sample-missing"></p><label>用例名称<input id="sample-title" required class="w-full" /></label><details><summary>执行输入与实际结果</summary><pre id="sample-actual" class="trace-text max-h-64 overflow-auto"></pre></details>
-<label>自动断言（JSON）<textarea id="sample-expect" rows="3" class="w-full">{}</textarea></label><label>人工评判标准（每行一项）<textarea id="sample-checks" rows="3" class="w-full" placeholder="事实忠实度：回答的结论须有检测数据或检索证据支持，不得改动数值。"></textarea></label><label>参考答案<textarea id="sample-reference" rows="3" class="w-full"></textarea></label><label>状态<select id="sample-state"><option value="draft">待确认</option><option value="enabled">已启用</option><option value="disabled">已停用</option></select></label><p id="sample-save-status" role="status"></p><button type="submit" class="p-2 rounded bg-indigo-600 text-white">保存用例</button><button type="button" onclick="document.getElementById('studio-sample-dialog').close()" class="p-2">关闭</button></form></dialog>
+
+<dialog id="studio-sample-dialog" class="studio-form rounded-2xl p-6 w-full max-w-3xl">
+  <form id="studio-sample-form" class="space-y-4">
+    <div class="flex items-center justify-between pb-3 border-b border-[#232938]">
+      <div>
+        <h2 class="text-base font-bold text-slate-100">收录 / 编辑回归测试用例</h2>
+        <p id="sample-missing" class="text-xs text-amber-300 mt-1"></p>
+      </div>
+      <button type="button" onclick="document.getElementById('studio-sample-dialog').close()" class="lf-btn py-1 px-2.5">✕ 关闭</button>
+    </div>
+
+    <label id="sample-new-input" hidden>新题目输入 JSON
+      <textarea id="sample-input" rows="5" class="w-full font-mono"></textarea>
+    </label>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <label class="md:col-span-2">用例名称 <span class="text-rose-400">*</span>
+        <input id="sample-title" type="text" required placeholder="例如：复检问答防误触发 update_report" class="w-full" />
+      </label>
+      <label>启用状态
+        <select id="sample-state" class="w-full">
+          <option value="draft">待确认 (Draft)</option>
+          <option value="enabled">已启用 (Enabled)</option>
+          <option value="disabled">已停用 (Disabled)</option>
+        </select>
+      </label>
+    </div>
+
+    <details class="lf-subcard p-3">
+      <summary class="text-xs font-semibold text-indigo-300 cursor-pointer select-none">展开查看：执行输入与实际输出结果</summary>
+      <pre id="sample-actual" class="trace-text max-h-56 overflow-auto mt-2 text-xs text-slate-300 font-mono"></pre>
+    </details>
+
+    <label>自动断言规则（JSON）
+      <textarea id="sample-expect" rows="3" class="w-full font-mono">{}</textarea>
+    </label>
+
+    <label>人工评判标准（每行一项）
+      <textarea id="sample-checks" rows="3" class="w-full" placeholder="事实忠实度：回答的结论须有检测数据或检索证据支持，不得改动数值。"></textarea>
+    </label>
+
+    <label>参考答案（可选）
+      <textarea id="sample-reference" rows="3" class="w-full" placeholder="填写理想回答要点或黄金参考回复"></textarea>
+    </label>
+
+    <div class="flex items-center justify-between pt-3 border-t border-[#232938]">
+      <p id="sample-save-status" role="status" class="text-xs text-emerald-400 font-medium"></p>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="document.getElementById('studio-sample-dialog').close()" class="lf-btn">取消</button>
+        <button type="submit" class="lf-btn lf-btn-primary px-5">保存用例</button>
+      </div>
+    </div>
+  </form>
+</dialog>
   <div id="drawer-backdrop" onclick="closeExperimentDetail()" class="fixed inset-0 bg-black/60 backdrop-blur-[2px] z-40 hidden"></div>
-  <aside id="detail-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-4xl bg-[#0e121a] border-l border-[#232938] shadow-2xl hidden flex-col drawer-enter">
+  <aside id="detail-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-6xl bg-[#0e121a] border-l border-[#232938] shadow-2xl hidden flex-col drawer-enter">
     <!-- 抽屉顶部 -->
     <div class="px-5 py-4 border-b border-[#232938] bg-[#131720] flex items-center justify-between gap-3 shrink-0">
       <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2.5 flex-wrap">
           <span id="drawer-case-id" class="px-2 py-0.5 rounded font-mono text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">bc-007</span>
-          <h2 id="drawer-case-title" class="text-sm font-semibold text-slate-100 truncate">复检问答防误触发</h2>
-          <span id="drawer-trend-badge" class="px-2 py-0.5 rounded text-xs font-medium">🟢 修复转绿</span>
+          <h2 id="drawer-case-title" class="text-sm font-bold text-slate-100 truncate">复检问答防误触发</h2>
+          <span id="drawer-trend-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold">持平</span>
         </div>
-        <p class="text-xs text-slate-400">对比基准版与本次版本的实际回答，快速定位 Prompt / RAG 优化方向</p>
+        <p class="text-xs text-slate-400">并排对照基准版与本次版的「断言结果、失败原因、人工复核与实际回答」</p>
       </div>
-      <button onclick="closeExperimentDetail()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button type="button" onclick="closeExperimentDetail()" class="lf-btn py-1.5 px-2.5">
+        <i data-lucide="x" class="w-4 h-4"></i><span>关闭</span>
       </button>
     </div>
 
     <!-- 抽屉主体 -->
     <div class="flex-1 overflow-y-auto p-5 space-y-5">
-      <!-- 1. 用户提问 & 期望标准 -->
-      <div class="p-4 rounded-xl bg-[#131720] border border-[#232938] space-y-3">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">用户提问 / 输入场景</span>
-          <p id="drawer-query" class="mt-1 text-sm text-slate-100 font-medium leading-relaxed"></p>
-        </div>
+      <!-- 0. 关键差异速览条 -->
+      <div id="drawer-compare-summary" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+
+      <!-- 1. 用户提问 & 期望标准 (折叠/精简) -->
+      <div class="lf-card p-4 space-y-3">
+        <details open>
+          <summary class="text-xs font-bold uppercase tracking-wider text-slate-300 cursor-pointer select-none">用户提问 / 输入场景 (Input)</summary>
+          <pre id="drawer-query" class="mt-2 p-3 rounded-lg bg-[#0b0e14] border border-[#232938] text-xs text-slate-200 font-mono whitespace-pre-wrap overflow-x-auto max-h-40 overflow-y-auto"></pre>
+        </details>
         <div class="pt-2 border-t border-[#232938]">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">期望判卷标准 (Assertions)</span>
-          <div id="drawer-assertions" class="mt-2 flex flex-wrap gap-2"></div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">期望判卷标准快照 (Expected Assertions)</span>
+          <div id="drawer-assertions" class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
       </div>
 
-      <!-- 2. 裁判打分与扣分原因 -->
-      <div id="drawer-judge-card" class="p-4 rounded-xl border space-y-1.5">
+      <!-- 2. 核心升级：两次评测的「断言结果、失败原因与人工复核」双栏并排对比 -->
+      <div id="drawer-judge-card" class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold flex items-center gap-1.5">
-            <i data-lucide="scale" class="w-4 h-4"></i>
-            <span>断言结果、失败原因与人工复核</span>
-          </span>
-          <span id="drawer-judge-score" class="text-xs font-mono font-bold"></span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+            <i data-lucide="scale" class="w-4 h-4 text-indigo-400"></i>
+            <span>断言结果、失败原因与人工复核 — 两次评测并排对比</span>
+          </h3>
+          <span class="text-[11px] text-slate-400">高亮蓝框表示该断言在两次评测中状态发生了变化</span>
         </div>
-        <div id="drawer-judge-reason" class="text-xs leading-relaxed opacity-90"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 左栏：基准版断言与复核 -->
+          <div class="lf-card flex flex-col overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-[#232938] bg-[#0b0e14]/80 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-300">基准版断言与复核 (<span id="drawer-base-judge-ver" class="font-mono text-slate-400">—</span>)</span>
+              <span id="drawer-base-judge-score" class="px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-slate-300">—</span>
+            </div>
+            <div id="drawer-base-judge-reason" class="p-3.5 text-xs space-y-2 flex-1"></div>
+          </div>
+
+          <!-- 右栏：本次版断言与复核（支持实时提交人工复核） -->
+          <div class="lf-card border-indigo-500/40 flex flex-col overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-[#232938] bg-indigo-500/10 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-indigo-200">本次版断言与人工复核 (<span id="drawer-curr-judge-ver" class="font-mono text-indigo-300">—</span>)</span>
+              <span id="drawer-judge-score" class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-500/20 text-indigo-200">—</span>
+            </div>
+            <div id="drawer-judge-reason" class="p-3.5 text-xs space-y-2 flex-1"></div>
+          </div>
+        </div>
       </div>
 
       <!-- 3. 基准版回答 vs 本次回答 并排对比 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- 基准版 -->
-        <div class="rounded-xl bg-[#131720] border border-[#232938] flex flex-col overflow-hidden">
-          <div class="px-3.5 py-2.5 border-b border-[#232938] bg-[#0b0e14]/60 flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400">基准版回答 (<span id="drawer-base-ver">v2.2</span>)</span>
-            <span id="drawer-base-status" class="text-xs font-medium"></span>
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+          <i data-lucide="columns-2" class="w-4 h-4 text-sky-400"></i>
+          <span>实际输出正文对比</span>
+        </h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 基准版 -->
+          <div class="lf-card flex flex-col overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-[#232938] bg-[#0b0e14]/80 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300">基准版回答 (<span id="drawer-base-ver" class="font-mono text-slate-400">未选择</span>)</span>
+              <span id="drawer-base-status" class="text-xs font-semibold"></span>
+            </div>
+            <div id="drawer-base-output" class="p-4 text-xs text-slate-300 leading-relaxed whitespace-pre-wrap font-sans flex-1 md-prose"></div>
           </div>
-          <div id="drawer-base-output" class="p-3.5 text-xs text-slate-300 leading-relaxed whitespace-pre-wrap font-sans flex-1"></div>
-        </div>
 
-        <!-- 本次版 -->
-        <div class="rounded-xl bg-[#131720] border border-indigo-500/35 flex flex-col overflow-hidden">
-          <div class="px-3.5 py-2.5 border-b border-[#232938] bg-indigo-500/10 flex items-center justify-between">
-            <span class="text-xs font-semibold text-indigo-300">本次回答 (<span id="drawer-curr-ver">v2.3</span>)</span>
-            <span id="drawer-curr-status" class="text-xs font-medium"></span>
+          <!-- 本次版 -->
+          <div class="lf-card border-indigo-500/40 flex flex-col overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-[#232938] bg-indigo-500/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-indigo-200">本次回答 (<span id="drawer-curr-ver" class="font-mono text-indigo-300">—</span>)</span>
+              <span id="drawer-curr-status" class="text-xs font-semibold"></span>
+            </div>
+            <div id="drawer-curr-output" class="p-4 text-xs text-slate-100 leading-relaxed whitespace-pre-wrap font-sans flex-1 md-prose"></div>
           </div>
-          <div id="drawer-curr-output" class="p-3.5 text-xs text-slate-100 leading-relaxed whitespace-pre-wrap font-sans flex-1"></div>
         </div>
       </div>
     </div>
@@ -970,5 +1158,35 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/workbench/assets/vendor/markdown-it.min.js" defer></script>
+<script src="/workbench/assets/vendor/lucide-0.468.0.min.js" defer></script>
+<script src="/workbench/assets/markdown.js" defer></script>
+<script src="/workbench/assets/trace_view.js" defer></script>
+<script src="/workbench/assets/vendor/chart-4.4.1.umd.min.js" defer></script>
+<script src="/workbench/assets/studio-layout.js?v=5" defer></script>
+<script src="/workbench/assets/studio.js?v=7" defer></script>
+<script src="/workbench/assets/studio-report-jobs.js?v=2" defer></script>
+<script src="/workbench/assets/studio-experiments.js?v=5" defer></script>
+<script src="/workbench/assets/studio-report-comparison.js?v=1" defer></script>
+<script src="/workbench/assets/studio-evaluation.js?v=10" defer></script>
+<script src="/workbench/assets/studio-observability.js?v=8" defer></script>
+<script src="/workbench/assets/studio-samples.js?v=3" defer></script>
+<script src="/workbench/assets/studio-monitoring-ui.js?v=1" defer></script>
 </body>
 </html>

@@ -142,6 +142,12 @@ async def workbench_agent_definition():
                 'writer':{'prompt':WRITER,'tools':[]},'auditor':{'prompt':AUDITOR,'tools':[]}}}
 
 
+@app.get('/workbench/prompts', include_in_schema=False)
+def workbench_prompts(request: Request):
+    from app.prompt_catalog import runtime_prompt_catalog
+    return runtime_prompt_catalog(request.app.state.settings.SESSION_DB_PATH)
+
+
 @app.get("/workbench/config", include_in_schema=False)
 async def workbench_config(request: Request):
     settings = request.app.state.settings

@@ -15,5 +15,5 @@ test('trace filter status distinguishes loaded records from the selected source'
 test('the initial source selection includes evaluation and user traces',()=>{
     const html=fs.readFileSync('app/workbench/index.html','utf8');
     const select=html.match(/<select id="studio-trace-source"[^>]*>(.*?)<\/select>/s)[1];
-    assert.match(select,/^<option value="all">/);
+    assert.match(select.trim(),/^<option value="all">/);
 });

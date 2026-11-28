@@ -1,11 +1,37 @@
 {
-  "as_of": "2026-11-05",
+  "as_of": "2026-11-28",
   "current_manuals": [
     "HX-QIM-PIPE-2025",
-    "HX-QIM-CAST-2025"
+    "HX-QIM-CAST-2025",
+    "HX-QIM-ALDIE-2026",
+    "HX-QIM-PA66-2026",
+    "HX-QIM-ALUMINA-2026",
+    "HX-QIM-PLATE-2026"
   ],
   "manual_families": {
-    "HX-QIM-PIPE": {"current": "HX-QIM-PIPE-2025", "previous": "HX-QIM-PIPE-2024"},
-    "HX-QIM-CAST": {"current": "HX-QIM-CAST-2025", "previous": "HX-QIM-CAST-2024"}
+    "HX-QIM-PIPE": {
+      "current": "HX-QIM-PIPE-2025",
+      "previous": "HX-QIM-PIPE-2024"
+    },
+    "HX-QIM-CAST": {
+      "current": "HX-QIM-CAST-2025",
+      "previous": "HX-QIM-CAST-2024"
+    },
+    "HX-QIM-ALDIE": {
+      "current": "HX-QIM-ALDIE-2026",
+      "previous": "HX-QIM-ALDIE-2025"
+    },
+    "HX-QIM-PA66": {
+      "current": "HX-QIM-PA66-2026",
+      "previous": "HX-QIM-PA66-2025"
+    },
+    "HX-QIM-ALUMINA": {
+      "current": "HX-QIM-ALUMINA-2026",
+      "previous": "HX-QIM-ALUMINA-2025"
+    },
+    "HX-QIM-PLATE": {
+      "current": "HX-QIM-PLATE-2026",
+      "previous": "HX-QIM-PLATE-2025"
+    }
   }
 }

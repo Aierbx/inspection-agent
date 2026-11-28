@@ -3,7 +3,7 @@ import re
 from collections import Counter
 
 HEADINGS = ('检测概况', '异常明细', '判定依据', '复检与待补信息')
-STANDARD_ID = re.compile(r'\b(?:HX-QIM-[A-Z]+-\d{4}|GB(?:/T)?\s*\d+(?:\.\d+)?(?:-\d{4})?|(?:NB|JB)/T\s*\d+(?:-\d{4})?|ISO\s*\d+(?:[：:-]\d{4})?)\b')
+STANDARD_ID = re.compile(r'(?<![A-Za-z0-9_])(?:HX-QIM-[A-Z][A-Z0-9]*-\d{4}|GB(?:/T)?\s*\d+(?:\.\d+)?(?:-\d{4})?|(?:NB|JB)/T\s*\d+(?:-\d{4})?|ISO\s*\d+(?:[：:-]\d{4})?)(?![A-Za-z0-9_])')
 
 
 def fact_ledger(value, prefix=''):

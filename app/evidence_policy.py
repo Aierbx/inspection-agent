@@ -1,12 +1,30 @@
 """Request-local evidence applicability checks, before model exposure and citation use."""
 import json
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 
-# Explicit aliases for the two product scopes represented by this knowledge base.
+report_citable_only = ContextVar('report_citable_only', default=False)
+
+
+@contextmanager
+def report_evidence_scope(enabled=True):
+    """Keep report-only retrieval constraints local to this async task."""
+    token = report_citable_only.set(enabled or report_citable_only.get())
+    try:
+        yield
+    finally:
+        report_citable_only.reset(token)
+
+# Explicit aliases for product scopes represented by this knowledge base.
 # Generic words such as steel, valve or pipe do not establish applicability.
 PRODUCTS = {
     'carbon-steel-pressure-piping-spool': ('HX-QIM-PIPE', ('碳钢压力管道预制件', '碳钢管段', 'carbon-steel-pressure-piping-spool')),
     'cast-steel-pressure-valve-body': ('HX-QIM-CAST', ('铸钢承压阀体', 'cast-steel-pressure-valve-body')),
+    'aluminum-diecast-housing': ('HX-QIM-ALDIE', ('铝合金压铸壳体', 'aluminum-diecast-housing')),
+    'pa66-connector-housing': ('HX-QIM-PA66', ('PA66连接器外壳', 'PA66 连接器外壳', 'pa66-connector-housing')),
+    'alumina-insulating-sleeve': ('HX-QIM-ALUMINA', ('氧化铝绝缘套管', '氧化铝陶瓷绝缘套管', 'alumina-insulating-sleeve')),
+    'low-alloy-pressure-plate': ('HX-QIM-PLATE', ('低合金承压钢板', 'low-alloy-pressure-plate')),
 }
 
 
@@ -43,7 +61,8 @@ class EvidencePolicy:
                 '未知产品', '产品不明', '未知型号', '换成', '换为', '改为另一',
                 '现在检测', '当前产品', '产品型号', '本次产品', '本次检测对象',
             )):
-                return cls(None) if not policy.product or '陶瓷' in text else policy
+                ceramic_conflict = '陶瓷' in text and policy.product != 'alumina-insulating-sleeve'
+                return cls(None) if not policy.product or ceramic_conflict else policy
             if policy.product:
                 return policy
         text = user_texts[-1] if user_texts else ''
@@ -76,6 +95,9 @@ class EvidencePolicy:
                 continue
             applies = self.applicable(chunk)
             if applies or historical or not self.strict:
-                chunks.append({**chunk, 'citation_eligible': bool(chunk.get('citation_eligible') and applies and not historical),
+                eligible = bool(chunk.get('citation_eligible') and applies and not historical)
+                if report_citable_only.get() and not eligible:
+                    continue
+                chunks.append({**chunk, 'citation_eligible': eligible,
                                'applicability': 'current_product' if applies else 'reference_only_not_acceptance'})
         return {**result, 'top_k_chunks': chunks, 'evidence_policy': 'Only applicable current evidence may support acceptance; missing evidence requires review.'}

@@ -74,6 +74,8 @@ flowchart TD
 
 `current` 约束现行可引用资料，`history` 支持归档版本查询。历史可读不等于允许用于当前验收；索引 schema 5 保留 `applicable_product`，供产品范围门禁校验。
 
+报告生成（原有 generate、单 Agent、多 Agent 及报告修订链路）仅向模型提供可引用证据：向量与关键词检索先按 `citation_eligible=true` 筛选，工具结果再经过产品适用性与引用资格检查，不可引用片段不写入模型上下文或引用候选。当前历史模式的参考片段会被标为不可引用，因此也被报告链路排除；普通聊天的历史查询仍可读取这些资料。
+
 模型输出 `[引用:chunk_id]` 与原文摘录；服务端检查真实召回、引用资格、重复引用和原文子串，再渲染为 `[来源：文档编号｜章节]`。伪造引用、适用性冲突或无依据的确定判定会触发安全处理。
 
 ## 快速启动
@@ -87,6 +89,8 @@ if (-not (Test-Path .env)) { Copy-Item .env.Template .env }
 ```
 
 在 `.env` 填写 `API_KEY`、`BASE_URL`。默认模型为 `deepseek-flash`，通过 `model_name` 修改。源资料为 `data/catalog.json`、`data/standards/`、`data/reports/`。
+
+当前合成知识库包含6个产品族、12份新旧版规范和17份历史案例，覆盖同名缺陷的跨产品、跨区域及跨版本差异。[10份手工检测JSON与预期观察点](data/test_inputs/README.md)可直接粘贴到工作台「检测任务」；这些资料只用于测试，不作为真实工业验收依据。
 
 ### Docker：复用已有 Langfuse
 

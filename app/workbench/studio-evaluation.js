@@ -15,6 +15,11 @@ function updateEvalButtons() {
     const comparison = $("eval-dataset-select").value === 'report_compare' || experimentRun?.mode === 'report_compare';
     const selected = selectedStudioCases();
     $("btn-run-pipeline").disabled = evalJobActive || (!retrieval && (!evalCasesReady || !selected.length));
+    const localRun = $("studio-eval-run-selected");
+    if (localRun) localRun.disabled = evalJobActive || retrieval || !evalCasesReady || !selected.length;
+    const swap = $("studio-swap-runs");
+    if (swap) swap.disabled = evalJobActive || !$("studio-eval-baseline").value
+        || $("studio-eval-baseline").value === $("studio-run-select").value;
     $("studio-eval-replay").disabled = comparison || evalJobActive || !$("studio-eval-source").value
         || ($("studio-eval-selected").checked && !selected.length);
     $("studio-eval-retry").disabled = comparison || evalJobActive || !$("studio-eval-source").value;

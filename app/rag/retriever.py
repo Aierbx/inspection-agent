@@ -1,11 +1,12 @@
 import asyncio
 import re
 
-from app.rag.ingest import create_embeddings, get_or_create_collection, load_catalog
+from app.rag.ingest import create_embeddings, get_or_create_collection, load_catalog, load_manifest
 from app.rag.bm25_index import BM25Index
 from app.rag.rerank import rerank_chunks
 from app.rag.tokenize import extract_ids
 from app.config import Settings
+from app.evidence_policy import report_citable_only
 from app.workload import limit_retrieval
 
 settings = Settings()
@@ -50,12 +51,12 @@ async def search_knowledge_base(
     elif strategy == "hybrid_rerank":
         candidate_k = settings.RERANK_CANDIDATE_K
     filters = {}
-    if mode == "current":
+    if mode == "current" or report_citable_only.get():
         filters["citation_eligible"] = True
     if manual_family is not None:
         filters["manual_family"] = manual_family
 
-    if mode == "history":
+    if extract_ids(query):
         catalog = await asyncio.to_thread(load_catalog)
         known_manuals = {
             document_id
@@ -63,13 +64,16 @@ async def search_knowledge_base(
             for document_id in versions.values()
             if isinstance(document_id, str)
         }
+        manifest = await asyncio.to_thread(load_manifest)
+        known_manuals.update(record['document_id'] for record in manifest.get('documents', {}).values()
+                             if isinstance(record.get('document_id'), str))
         explicit_manuals = [
             document_id for document_id in known_manuals
             if re.search(r"(?<![A-Za-z0-9-])" + re.escape(document_id) + r"(?![A-Za-z0-9-])",
                          query, flags=re.IGNORECASE)
         ]
-        # A named single manual defines the historical lookup's scope. Do not
-        # collapse cross-version comparisons to one document.
+        # Scope one named indexed document by metadata, including report IDs
+        # absent from chunk bodies. Multiple documents remain a comparison.
         if len(explicit_manuals) == 1:
             filters["document_id"] = explicit_manuals[0]
 
