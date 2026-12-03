@@ -25,6 +25,8 @@ PRODUCTS = {
     'pa66-connector-housing': ('HX-QIM-PA66', ('PA66连接器外壳', 'PA66 连接器外壳', 'pa66-connector-housing')),
     'alumina-insulating-sleeve': ('HX-QIM-ALUMINA', ('氧化铝绝缘套管', '氧化铝陶瓷绝缘套管', 'alumina-insulating-sleeve')),
     'low-alloy-pressure-plate': ('HX-QIM-PLATE', ('低合金承压钢板', 'low-alloy-pressure-plate')),
+    'titanium-fastener': (('HX-QIM-MVP-WORD', 'HX-QIM-STRESS-WORD', 'HX-QIM-STRESS-MD'), ('钛合金紧固件', 'TC4', 'titanium-fastener')),
+    'stainless-steel-flange': (('HX-QIM-MVP-PDF', 'HX-QIM-STRESS-PDF'), ('不锈钢法兰', '316L不锈钢法兰', '304不锈钢法兰', 'stainless-steel-flange')),
 }
 
 
@@ -81,7 +83,9 @@ class EvidencePolicy:
         family = metadata.get('manual_family')
         if not self.product or not product or not family:
             return False
-        return product == self.product and family == PRODUCTS[self.product][0]
+        allowed = PRODUCTS[self.product][0]
+        allowed_families = {allowed} if isinstance(allowed, str) else set(allowed)
+        return product == self.product and family in allowed_families
 
     def sanitize(self, name, result):
         if result.get('is_demo') or name == 'get_defect_standard':

@@ -304,12 +304,44 @@ def parse_document(file_path: str) -> dict:
 
     return parsed_document
 
+def _is_markdown_table_line(line: str) -> bool:
+    stripped = line.strip()
+    return stripped.startswith("|") and stripped.endswith("|") and stripped.count("|") >= 2
+
+
+def _split_long_table_lines(table_lines: list[str], body_limit: int) -> list[str]:
+    """将超长 Markdown 表格按行切分，并在每个新块顶部自动保留表头两行。"""
+    if len(table_lines) <= 2:
+        return ["\n".join(table_lines)]
+
+    header = table_lines[:2]
+    data_rows = table_lines[2:]
+    parts: list[str] = []
+    current_rows: list[str] = []
+
+    for row in data_rows:
+        candidate = "\n".join([*header, *current_rows, row])
+        if len(candidate) > body_limit and current_rows:
+            parts.append("\n".join([*header, *current_rows]))
+            current_rows = [row]
+        else:
+            current_rows.append(row)
+
+    if current_rows:
+        parts.append("\n".join([*header, *current_rows]))
+    elif not parts:
+        parts.append("\n".join(header))
+
+    return parts
+
+
 def split_markdown(document: dict) -> list[dict]:
     """
     将 Markdown 文档切分为可检索的知识块。
 
-    先按二级、三级标题划分章节；当一个知识块超过字符上限时，
-    再按固定长度切分，并在相邻块之间保留重叠正文。
+    先按二级、三级标题划分章节；当一个知识块超过字符上限时：
+    - 普通文本按固定长度切分，并在相邻块之间保留重叠正文；
+    - Markdown 表格按行切分，并在每个新块顶部自动重拼表头。
     """
     max_chars = settings.RAG_CHUNK_MAX_CHARS
     overlap_chars = settings.RAG_CHUNK_OVERLAP_CHARS
@@ -326,6 +358,29 @@ def split_markdown(document: dict) -> list[dict]:
     current_chapter = ""
     current_section = ""
     current_lines = []
+
+    def append_chunk_part(prefix: str, separator: str, body_part: str) -> None:
+        chunks.append(
+            {
+                "chunk_id": (
+                    f'{document["document_id"]}:chunk:{len(chunks)}'
+                ),
+                "document_id": document["document_id"],
+                "source_path": document["source_path"],
+                "content": f"{prefix}{separator}{body_part}",
+                "chapter_id": current_chapter,
+                "section_id": current_section,
+            }
+        )
+
+    def append_plain_text(prefix: str, separator: str, body_limit: int, text: str) -> None:
+        start = 0
+        while start < len(text):
+            end = min(start + body_limit, len(text))
+            append_chunk_part(prefix, separator, text[start:end])
+            if end == len(text):
+                break
+            start = end - overlap_chars
 
     def append_current_chunk() -> None:
         """将当前章节正文切成一个或多个带上下文的知识块。"""
@@ -350,29 +405,35 @@ def split_markdown(document: dict) -> list[dict]:
                 "RAG_CHUNK_OVERLAP_CHARS 之和"
             )
 
-        start = 0
+        # 如果整个章节未超过上限，直接作为一个完整 chunk（保持原有行为）
+        if len(body) <= body_limit:
+            append_chunk_part(prefix, separator, body)
+            return
 
-        while start < len(body):
-            end = min(start + body_limit, len(body))
-            body_part = body[start:end]
+        # 如果章节不含表格行，走原有滑窗切分逻辑
+        has_table = any(_is_markdown_table_line(line) for line in current_lines)
+        if not has_table:
+            append_plain_text(prefix, separator, body_limit, body)
+            return
 
-            chunks.append(
-                {
-                    "chunk_id": (
-                        f'{document["document_id"]}:chunk:{len(chunks)}'
-                    ),
-                    "document_id": document["document_id"],
-                    "source_path": document["source_path"],
-                    "content": f"{prefix}{separator}{body_part}",
-                    "chapter_id": current_chapter,
-                    "section_id": current_section,
-                }
-            )
-
-            if end == len(body):
-                break
-
-            start = end - overlap_chars
+        # 含表格且超长时：将章节拆为「普通文本段」与「表格段」，表格按行切分并重拼表头
+        idx = 0
+        while idx < len(current_lines):
+            if _is_markdown_table_line(current_lines[idx]):
+                table_lines = []
+                while idx < len(current_lines) and _is_markdown_table_line(current_lines[idx]):
+                    table_lines.append(current_lines[idx].strip())
+                    idx += 1
+                for table_part in _split_long_table_lines(table_lines, body_limit):
+                    append_chunk_part(prefix, separator, table_part)
+            else:
+                text_lines = []
+                while idx < len(current_lines) and not _is_markdown_table_line(current_lines[idx]):
+                    text_lines.append(current_lines[idx])
+                    idx += 1
+                plain = "\n".join(text_lines).strip()
+                if plain:
+                    append_plain_text(prefix, separator, body_limit, plain)
 
     for line in lines:
         stripped_line = line.strip()

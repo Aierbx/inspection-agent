@@ -1,0 +1,30 @@
+services:
+  app:
+    environment:
+      DOC_PARSER_BASE_URL: http://doc-parser:8001
+    depends_on:
+      doc-parser:
+        condition: service_healthy
+
+  doc-parser:
+    image: inspection-doc-parser:latest
+    build:
+      context: .
+      dockerfile: services/doc_parser/Dockerfile
+    ports:
+      - "127.0.0.1:${DOC_PARSER_PORT:-8001}:8001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    # 如宿主机已配置 NVIDIA Container Toolkit，取消下方注释即可启用 GPU 加速 MinerU：
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
