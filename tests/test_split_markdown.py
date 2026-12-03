@@ -35,6 +35,33 @@ class SplitMarkdownTests(unittest.TestCase):
             second_body[: settings.RAG_CHUNK_OVERLAP_CHARS],
         )
 
+    def test_splits_long_table_preserving_header_in_each_chunk(self):
+        header = "| 缺陷类型 | 允许上限-密封面 | 允许上限-非密封面 | 判定规则 |"
+        divider = "| --- | --- | --- | --- |"
+        rows = [
+            f"| 气孔-{i:02d} | 不允许(0 mm) | 直径 <= 0.{i:02d}mm | 按区域分别判定并记录复核结果 |"
+            for i in range(1, 20)
+        ]
+        document = {
+            "document_id": "TEST-TABLE-2026",
+            "source_path": "data/standards/test_table.md",
+            "content": "\n".join(
+                [
+                    "# 表格切块测试",
+                    "## 第 1 章 缺陷验收表",
+                    header,
+                    divider,
+                    *rows,
+                ]
+            ),
+        }
+
+        chunks = split_markdown(document)
+        self.assertGreater(len(chunks), 1)
+        for chunk in chunks:
+            self.assertIn(header, chunk["content"])
+            self.assertIn(divider, chunk["content"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,6 +17,7 @@ from app.routers.report import router as report_router
 from app.routers.report_jobs import router as report_jobs_router, ReportJobStore
 from app.routers.evaluation import router as evaluation_router
 from app.routers.observability import router as observability_router
+from app.routers.documents import router as documents_router
 from app.trace_samples import router as samples_router
 from app.execution_capture import ExecutionCapture
 from app.runtime_instructions import InstructionStore
@@ -98,6 +99,7 @@ async def model_connection_error(request: Request, error: APIConnectionError):
 app.include_router(chat_router)
 app.include_router(report_router)
 app.include_router(report_jobs_router)
+app.include_router(documents_router)
 app.include_router(evaluation_router)
 app.include_router(observability_router)
 app.include_router(samples_router)

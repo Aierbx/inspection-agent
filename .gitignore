@@ -27,3 +27,11 @@ ci-artifacts/
 # 临时文件
 ~$*
 *.tmp
+
+# 本地文档解析与压测临时产物
+/data/raw_docs/
+/data/staging_mvp/
+/data/staging_mvp_v2/
+/data/ab_test/
+/data/standards/HX-QIM-MVP-*.md
+/data/standards/HX-QIM-STRESS-*.md
